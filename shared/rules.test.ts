@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normalize, scoreRules } from './rules'
+import { normalize, scoreRules } from './rules.js'
 
 describe('scoreRules', () => {
   it('catches a digital-arrest script in Hindi', () => {
