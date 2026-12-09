@@ -7,8 +7,8 @@
      "shows": "A call timer racing into hours, the script's lines around it, and the real loss figure."},
     {"id": "brand", "tag": "warm", "line": "Kavach stops that call, while it's still happening.",
      "shows": "The Kavach shield and wordmark."},
-    {"id": "setup", "tag": "warm", "line": "Set it up once. Tell Kavach who you're protecting, and send them one link on WhatsApp.",
-     "shows": "The real Protect form filled in, the link created and sent on WhatsApp."},
+    {"id": "setup", "tag": "warm", "line": "Set it up once. Tell Kavach who you're protecting, and send them one link.",
+     "shows": "The real Protect form filled in, the link created and sent to Papa."},
     {"id": "listen", "tag": "calm", "line": "When an unknown number calls, Papa puts it on speaker. Kavach listens, and shows live captions, in Hindi or English.",
      "shows": "The parent's listening screen, green, captions streaming as the real scam call plays."},
     {"id": "signals", "tag": "confident", "line": "It recognises the script as it unfolds. The police claim, the threat, the secrecy, the safe account.",
@@ -25,7 +25,7 @@
      "shows": "The architecture, with a call travelling through it."},
     {"id": "proof", "tag": "confident", "line": "In our test of forty calls, it stopped every scam, and never once turned a family call red.",
      "shows": "20 of 20 scams stopped, 0 of 20 family calls turned red."},
-    {"id": "close", "tag": "excited", "line": "Kavach. The scam call stops, while it's happening. Free, and open source.",
-     "shows": "Shield, Kavach, the line, kavach.amplify.app and the GitHub repo."}
+    {"id": "close", "tag": "excited", "line": "Kavach was built for the AWS Amplify Your Ideas Competition. The scam call stops, while it's happening. Free, and open source.",
+     "shows": "Shield, Kavach, the line, kavach.amplify.app, the GitHub repo and the competition name."}
   ]
 }

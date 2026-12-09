@@ -13,7 +13,7 @@
  },
  {
   "id": "setup",
-  "seconds": 4.92
+  "seconds": 4.48
  },
  {
   "id": "listen",
@@ -49,6 +49,6 @@
  },
  {
   "id": "close",
-  "seconds": 6.88
+  "seconds": 9.41
  }
 ]

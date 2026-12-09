@@ -14,7 +14,8 @@ for (const [k, f] of [['TIMELINE','timeline'],['EVENTS','events'],['DIEGETIC','d
 await b.close(); })();"
 node render4k.mjs ${1:-7}
 $PY audio.py
-python3 mix.py out/video-4k.mp4 out/kavach-demo-4k.mp4
+python3 captions.py
+$PY mix.py out/video-4k.mp4 out/kavach-demo-4k.mp4
 ffmpeg -y -loglevel error -i out/kavach-demo-4k.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -pix_fmt yuv420p -crf 17 -preset slow -r 30 -c:a copy -movflags +faststart out/kavach-demo-1080p.mp4
 node thumbnail.mjs
 echo BUILD-DONE

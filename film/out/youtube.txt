@@ -2,6 +2,8 @@ TITLE
 Kavach: the scam call stops while it's happening (AWS Amplify, #social-good)
 
 DESCRIPTION
+#AWSAmplifyCompetition: made for the AWS Amplify Your Ideas Competition (category #social-good).
+
 Every day in India, an older parent picks up a call from "the police". It isn't the police. It's a "digital arrest" scam: they keep him on the line for hours, frightened and alone, until he moves his savings.
 
 Kavach stops that call while it's still happening.
@@ -24,7 +26,7 @@ If money has already gone, call 1930 or report at cybercrime.gov.in.
 
 The voices in the demo call are synthetic. The script follows real cases reported in 2025 and 2026.
 
-#socialgood #AWSAmplify #AmazonBedrock #ScamAwareness #DigitalArrest
+#AWSAmplifyCompetition #socialgood #AWSAmplify #AmazonBedrock #ScamAwareness #DigitalArrest
 
 CHAPTERS
 0:00 The call
@@ -32,11 +34,11 @@ CHAPTERS
 0:18 Kavach
 0:22 Set it up once
 0:30 Listening on speaker
-0:52 It spots the script
+0:51 It spots the script
 0:59 It speaks up
 1:08 The family is told
-1:15 Check a message
-1:25 Privacy
-1:33 How it's built on AWS
+1:14 Check a message
+1:24 Privacy
+1:32 How it's built on AWS
 1:46 Test results
-1:54 Try it
+1:53 Try it

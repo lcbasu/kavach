@@ -133,7 +133,7 @@
 
   // 4 · setup -----------------------------------------------
   const S0 = T.setup.start;
-  const SU = { create: at("setup", "protecting", 0, true) + 0.15, wa: at("setup", "whatsapp") + 0.05 };
+  const SU = { create: at("setup", "protecting", 0, true) + 0.15, wa: at("setup", "link") + 0.05 };
   SU.share = SU.create + 0.35; SU.bubble = SU.wa + 0.45;
   typeEvents(S0, "Papa", 0.55, 1.05); typeEvents(S0, "Amit", 1.35, 1.85);
   ev(SU.create, "click"); ev(SU.share, "flip"); ev(SU.wa, "click"); ev(SU.bubble, "send");

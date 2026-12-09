@@ -8,7 +8,7 @@ India lost about ₹22,500 crore to cyber fraud in 2025 ([Moneylife](https://mon
 |---|---|
 | ![Kavach home page](docs/img/home.jpg) | ![The demo call turning red](docs/img/demo-caught-hi.jpg) |
 
-**Demo film (2:05):** [watch `film/out/kavach-demo-1080p.mp4`](film/out/kavach-demo-1080p.mp4). The film is code too: its script, scenes, voice and score are in [`film/`](film/README.md), and anyone can rebuild it.
+**Demo film (2:07):** press *Watch the 2-minute film* on [kavach.amplify.app](https://kavach.amplify.app) (adaptive HLS from CloudFront), or [download the 1080p cut](film/out/kavach-demo-1080p.mp4). The film is code too: its script, scenes, voice and score are in [`film/`](film/README.md), and anyone can rebuild it.
 
 ## What it does
 
@@ -96,14 +96,19 @@ Other scripts:
 
 ## What it costs
 
-| Service | Price used | Per hour of listening |
-|---|---|---|
-| Transcribe streaming | about $0.024 / min | about $1.44 |
-| Nova 2 Lite | one ~1k-token call per ~5 s | under $0.10 |
-| Polly neural | only on a warning | under $0.01 |
-| Amplify Hosting + Postgres | Basic plan free tier | $0 at hackathon scale |
+List prices for Mumbai (ap-south-1) from the AWS Price List API, 9 December 2026. Usage is measured from CloudWatch, not estimated.
 
-Prices are list prices; check them for your own region. Most calls are a few minutes long, and each family's use is capped.
+| Service | Price | What Kavach uses | Per hour of live listening |
+|---|---|---|---|
+| Amazon Transcribe streaming | $0.0001667 / second | the whole call, while listening | $0.60 |
+| Amazon Nova 2 Lite (Bedrock, global inference) | $0.00035 / 1K input, $0.00295 / 1K output tokens | measured 774 in + 127 out per call ≈ $0.00065; at most one call every 4 s ([`src/listener.ts`](src/listener.ts)) | up to $0.58 |
+| Amazon Polly neural | $16 / 1M characters | only when it speaks a warning or a verdict (~150 characters) | about $0.002 per warning |
+| AWS Amplify Hosting and backend | Amplify free tier | site, API, Postgres | $0 |
+| Film CDN (S3 + CloudFront) | CloudFront always-free tier: 1 TB and 10M requests a month | the 2-minute film, ~40 MB per full 1080p view | $0 at this scale |
+
+**A typical 5-minute scam call costs about $0.10. An hour of continuous listening costs at most about $1.20.** Everything the whole build has used so far (744 Nova calls, 5,581 Polly characters, every test call and the 40-call evaluation) comes to under $1 at these prices.
+
+Each caller has a daily allowance and the whole app has a daily ceiling ([`server/limits.ts`](server/limits.ts)), so an abusive visitor can't run up an open-ended bill. Set the ceilings with `LIMIT_*_PER_DAY` to match your budget.
 
 ## Limits
 

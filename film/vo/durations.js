@@ -1,1 +1,1 @@
-window.DUR={"hook": 6.81, "problem": 7.41, "brand": 2.95, "setup": 4.92, "listen": 8.13, "signals": 6.3, "stop": 2.67, "family": 3.95, "check": 8.03, "privacy": 6.81, "aws": 11.48, "proof": 6.17, "close": 6.88};
+window.DUR={"hook": 6.81, "problem": 7.41, "brand": 2.95, "setup": 4.48, "listen": 8.13, "signals": 6.3, "stop": 2.67, "family": 3.95, "check": 8.03, "privacy": 6.81, "aws": 11.48, "proof": 6.17, "close": 9.41};

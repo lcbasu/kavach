@@ -7,3 +7,4 @@ out/*.json
 out/video-4k.mp4
 out/kavach-demo-4k.mp4
 out/thumbnail-1920.png
+out/hls/

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { FilmButton } from './Film'
 import './App.css'
 import { T, fill, type Dict, type Lang } from './i18n'
 import { api, ApiError, type CheckResult, type CircleInfo } from './api'
@@ -94,6 +95,7 @@ function Home({ t, lang }: { t: Dict; lang: Lang }) {
           <div className="ctas">
             <a className="btn white" href="#demo" onClick={scrollTo('demo')}><Play /> {t.ctaDemo}</a>
             <a className="btn glass" href="#protect">{t.ctaProtect}</a>
+            <FilmButton t={t} className="btn link-light" />
           </div>
         </div>
         <div className="hero-stage" aria-hidden>
