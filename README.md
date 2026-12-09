@@ -115,4 +115,4 @@ React + Vite, Hono, Amplify Gen 3 (Hosting, managed Postgres, secrets), Amazon T
 
 ## License
 
-Apache 2.0
+Apache 2.0. Photos in `public/photos/` are from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license).

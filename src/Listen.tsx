@@ -68,7 +68,7 @@ export function ListenScreen({ t, lang, state, parentName, family, speaking, dem
             </>
           ) : (
             <>
-              <div className={`ls-shield ${live ? 'on' : ''}`}><span className="ring" /><Shield size={live ? 84 : 112} /></div>
+              <div className="ls-shield"><Shield size={live ? 64 : 80} /></div>
               <span className="ls-state green">
                 <Dot level="green" /> {state.status === 'connecting' ? t.lsConnecting : live ? t.lsGreen : t.lsReady}
               </span>

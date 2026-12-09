@@ -46,7 +46,7 @@ export default function App() {
   const fullBleed = route.name === 'listen'
   return (
     <div className={`app ${fullBleed ? 'app-listen' : ''}`}>
-      <header className="nav">
+      <header className={`nav ${route.name === 'home' ? 'over' : ''}`}>
         <a className="brand" href="#" aria-label={t.brand}><Shield size={24} /> <span>{t.brand}</span></a>
         <nav className="links">
           {!fullBleed && <a href="#how" onClick={(e) => { if (route.name === 'home') { e.preventDefault(); document.getElementById('how')?.scrollIntoView({ behavior: 'smooth' }) } else { e.preventDefault(); go(''); setTimeout(() => document.getElementById('how')?.scrollIntoView(), 50) } }}>{t.navHow}</a>}
@@ -54,9 +54,12 @@ export default function App() {
           {dev.key && dev.role === 'family' && !fullBleed && <a href="#family">{t.navFamily}</a>}
           {dev.key && dev.role === 'listener' && !fullBleed && <a className="pill" href="#listen">{t.navListen}</a>}
         </nav>
-        <div className="langs" role="group" aria-label="Language">
-          <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
-          <button aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} lang="hi">हि</button>
+        <div className="nav-right">
+          <div className="langs" role="group" aria-label="Language">
+            <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+            <button aria-pressed={lang === 'hi'} onClick={() => setLang('hi')} lang="hi">हिन्दी</button>
+          </div>
+          {!fullBleed && !dev.key && <a className="btn nav-cta" href="#protect">{t.ctaProtect}</a>}
         </div>
       </header>
 
@@ -69,7 +72,7 @@ export default function App() {
 
       {!fullBleed && (
         <footer className="foot">
-          <p><Shield size={16} /> {t.footer}</p>
+          <p><Shield size={16} /> <span>{t.footer}</span></p>
           <a href="https://github.com/lcbasu/kavach">{t.footerOpen}</a>
         </footer>
       )}
@@ -80,98 +83,121 @@ export default function App() {
 // ---- Home -------------------------------------------------------------------
 
 function Home({ t, lang }: { t: Dict; lang: Lang }) {
+  const papa = lang === 'hi' ? 'पापा' : 'Papa'
+  const scrollTo = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) }
   return (
     <main>
-      <section className="hero band dark">
-        <div className="hero-in">
-          <div className="hero-copy">
-            <p className="kicker">{t.heroKicker}</p>
-            <h1>{t.heroTitle1}<br /><em>{t.heroTitle2}</em></h1>
-            <p className="lede">{t.heroLede}</p>
-            <div className="ctas">
-              <a className="btn gold" href="#protect">{t.ctaProtect}</a>
-              <a className="btn ghost" href="#demo" onClick={(e) => { e.preventDefault(); document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' }) }}>▶ {t.ctaDemo}</a>
-            </div>
-            <p className="note">{t.heroNote} <a href="#listen">{t.ctaListenNow}</a></p>
+      <section className="hero">
+        <div className="hero-copy">
+          <h1>{t.heroTitle1} {t.heroTitle2}</h1>
+          <p className="lede">{t.heroLede}</p>
+          <div className="ctas">
+            <a className="btn white" href="#demo" onClick={scrollTo('demo')}><Play /> {t.ctaDemo}</a>
+            <a className="btn glass" href="#protect">{t.ctaProtect}</a>
           </div>
-          <HeroPhone t={t} lang={lang} />
+        </div>
+        <div className="hero-stage" aria-hidden>
+          <div className="phone hero-phone"><HeroPhone t={t} lang={lang} /></div>
+          <div className="float cap">
+            <div className="fh"><b>{t.capLabel}</b> · {lang === 'hi' ? 'हिंदी' : 'Hindi'} · 0:47</div>
+            <p lang="hi">अब से आप <mark>डिजिटल अरेस्ट</mark> में हैं। <mark>किसी को कुछ मत बताइए।</mark></p>
+            <div className="risk"><span className="rbar"><i style={{ width: '92%' }} /></span><small>{t.capRisk} 92</small></div>
+          </div>
+          <div className="float push">
+            <span className="pic"><Shield size={16} /></span>
+            <div><b>{fill(t.pushRedTitle, { name: papa }).replace(/ right now| अभी/, '')}</b><p>{t.heroPushBody}</p></div>
+          </div>
         </div>
       </section>
 
-      <section className="stats band">
-        <div className="in">
-          <p className="kicker dark">{t.statKicker}</p>
-          <div className="stat-row">
-            <div><b>{t.stat1}</b><span>{t.stat1d}</span></div>
-            <div><b>{t.stat2}</b><span>{t.stat2d}</span></div>
-            <div><b>{t.stat3}</b><span>{t.stat3d}</span></div>
-          </div>
-          <p className="src">
-            {t.statSource}{' '}
-            <a href="https://moneylife.in/article/fraud-alert-why-seniors-are-in-the-crosshairs/80241.html">Moneylife</a> ·{' '}
-            <a href="https://www.businesstoday.in/bt-tv/whats-hot/video/digital-arrest-scam-elderly-delhi-couple-loses-rs-14-crore-in-shocking-cyber-fraud-case-510708-2026-01-13">Business Today</a>
-          </p>
+      <section className="wrap proof">
+        {([[t.proof1, t.proof1d], [t.proof2, t.proof2d], [t.proof3, t.proof3d], [t.proof4, t.proof4d]] as const).map(([n, d]) => (
+          <div key={d}><b>{n}</b><span>{d}</span></div>
+        ))}
+      </section>
+
+      <section className="wrap sec">
+        <h2>{t.statTitle}</h2>
+        <p className="sub">{t.statSub}</p>
+        <div className="nums">
+          <div><b>{t.stat1.replace('crore', 'cr').replace('करोड़', 'करोड़')}</b><span>{t.stat1d}<sup> 1</sup></span></div>
+          <div><b>{t.stat2.replace('crore', 'cr')}</b><span>{t.stat2d}<sup> 2</sup></span></div>
+          <div><b>{t.stat3}</b><span>{t.stat3d}</span></div>
         </div>
+        <p className="srcs">
+          1 <a href="https://moneylife.in/article/fraud-alert-why-seniors-are-in-the-crosshairs/80241.html">Moneylife</a> ·
+          2 <a href="https://www.businesstoday.in/bt-tv/whats-hot/video/digital-arrest-scam-elderly-delhi-couple-loses-rs-14-crore-in-shocking-cyber-fraud-case-510708-2026-01-13">Business Today</a>
+        </p>
       </section>
 
       <Demo t={t} lang={lang} />
 
-      <section className="how band" id="how">
-        <div className="in">
-          <p className="kicker dark">{t.howKicker}</p>
-          <h2>{t.howTitle}</h2>
-          <ol className="steps">
-            {([[t.how1, t.how1d], [t.how2, t.how2d], [t.how3, t.how3d], [t.how4, t.how4d]] as const).map(([h, d], i) => (
-              <li key={h}><span className="n">{i + 1}</span><h3>{h}</h3><p>{d}</p></li>
-            ))}
-          </ol>
+      <section className="wrap sec" id="how">
+        <h2>{t.howTitle}</h2>
+        <div className="steps">
+          <article className="step">
+            <div className="vis blue"><div className="mini"><div className="ms blue"><b>{t.brand}</b><span>{fill(t.famShare, { name: papa })}</span></div></div></div>
+            <div className="txt"><h3>1. {t.how1}</h3><p>{t.how1d}</p></div>
+          </article>
+          <article className="step">
+            <div className="vis photo" style={{ backgroundImage: 'url(/photos/tablet.webp)' }} />
+            <div className="txt"><h3>2. {t.how2}</h3><p>{t.how2d}</p></div>
+          </article>
+          <article className="step">
+            <div className="vis rose"><div className="mini"><div className="ms red"><b>{t.lsRed}</b><span>{t.lsSpeaking}…</span></div></div></div>
+            <div className="txt"><h3>3. {t.how4}</h3><p>{t.how4d}</p></div>
+          </article>
+        </div>
+        <p className="how3"><b>{t.how3}.</b> {t.how3d}</p>
+      </section>
+
+      <section className="wrap sec split checkband">
+        <div>
+          <h2>{t.checkTitle}</h2>
+          <p className="sub">{t.checkBody}</p>
+          <a className="btn ink" href="#check">{t.checkCta}</a>
+        </div>
+        <div className="msg-sample" aria-hidden>
+          <div className="bubble">{t.ckPastePh}</div>
+          <div className="verdict"><Dot level="red" /> <b>{t.ckScam}</b></div>
         </div>
       </section>
 
-      <section className="checkband band">
-        <div className="in split">
+      <section className="privacy">
+        <div className="wrap split">
+          <div className="pphoto" style={{ backgroundImage: 'url(/photos/smile.webp)' }} role="img" aria-label="" />
           <div>
-            <p className="kicker dark">{t.checkKicker}</p>
-            <h2>{t.checkTitle}</h2>
-            <p className="body">{t.checkBody}</p>
-            <a className="btn dark" href="#check">{t.checkCta}</a>
-          </div>
-          <div className="msg-sample" aria-hidden>
-            <div className="bubble">{t.ckPastePh}</div>
-            <div className="verdict"><Dot level="red" /> <b>{t.ckScam}</b></div>
+            <h2>{t.privacyTitle}</h2>
+            <ul className="priv">
+              <li>{t.privacy1}</li>
+              <li>{t.privacy2}</li>
+              <li>{t.privacy3}</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="privacy band dark">
-        <div className="in">
-          <p className="kicker">{t.privacyKicker}</p>
-          <h2>{t.privacyTitle}</h2>
-          <ul className="priv">
-            <li>{t.privacy1}</li>
-            <li>{t.privacy2}</li>
-            <li>{t.privacy3}</li>
-          </ul>
-        </div>
+      <section className="wrap stack">
+        <span>{t.stackLabel}</span><b>Amazon Transcribe</b><b>Amazon Bedrock · Nova</b><b>Amazon Polly</b><b>AWS Amplify</b>
+        <a href="https://github.com/lcbasu/kavach">Apache 2.0 · {t.footerOpen}</a>
       </section>
     </main>
   )
 }
+
+const Play = () => <svg width="9" height="10" viewBox="0 0 8 9" aria-hidden><path d="M0 0l8 4.5L0 9z" fill="currentColor" /></svg>
 
 /** The hero picture: the red warning, as Papa would see it. Static; the demo below is the live one. */
 function HeroPhone({ t, lang }: { t: Dict; lang: Lang }) {
   const state: ListenState = {
     status: 'ended', level: 'red', pattern: 'digital_arrest', startedAt: Date.now(), error: null, why: null, lines: [],
     hits: [
-      { id: 'a', severity: 'amber', pattern: 'digital_arrest', label: { en: 'Caller claims to be police or an agency', hi: 'ख़ुद को पुलिस या एजेंसी बताया' } },
-      { id: 'b', severity: 'red', pattern: 'digital_arrest', label: { en: 'Tells you to stay on the call and tell no one', hi: 'किसी को न बताने, कॉल न काटने को कहा' } },
+      { id: 'a', severity: 'amber', pattern: 'digital_arrest', label: { en: 'Claims to be police', hi: 'ख़ुद को पुलिस बताया' } },
+      { id: 'b', severity: 'red', pattern: 'digital_arrest', label: { en: '“Tell no one”', hi: '“किसी को न बताएँ”' } },
+      { id: 'c', severity: 'red', pattern: 'digital_arrest', label: { en: 'Safe account', hi: 'सेफ अकाउंट' } },
     ],
   }
-  return (
-    <div className="phone hero-phone" aria-hidden>
-      <ListenScreen t={t} lang={lang} state={state} parentName={lang === 'hi' ? 'पापा' : 'Papa'} family={lang === 'hi' ? 'अमित' : 'Amit'} speaking demo onStart={() => {}} onStop={() => {}} onHungUp={() => {}} onDismiss={() => {}} />
-    </div>
-  )
+  return <ListenScreen t={t} lang={lang} state={state} parentName={lang === 'hi' ? 'पापा' : 'Papa'} family={lang === 'hi' ? 'अमित' : 'Amit'} speaking demo onStart={() => {}} onStop={() => {}} onHungUp={() => {}} onDismiss={() => {}} />
 }
 
 function Demo({ t, lang }: { t: Dict; lang: Lang }) {
@@ -206,16 +232,15 @@ function Demo({ t, lang }: { t: Dict; lang: Lang }) {
   const stop = () => { audio.current?.pause(); voice.stop(); reset() }
 
   return (
-    <section className="demo band dark" id="demo">
-      <div className="in split">
+    <section className="demo" id="demo">
+      <div className="wrap split">
         <div className="demo-copy">
-          <p className="kicker">{t.demoKicker}</p>
           <h2>{t.demoTitle}</h2>
-          <p className="body">{t.demoBody}</p>
+          <p className="sub">{t.demoBody}</p>
           {playing ? (
-            <button className="btn ghost" onClick={stop}>■ {t.demoStop}</button>
+            <button className="btn glass" onClick={stop}>{t.demoStop}</button>
           ) : (
-            <button className="btn gold" onClick={play} disabled={busy}>▶ {t.demoPlay}</button>
+            <button className="btn white" onClick={play} disabled={busy}><Play /> {t.demoPlay}</button>
           )}
           <p className="note">{t.demoNote}</p>
         </div>
