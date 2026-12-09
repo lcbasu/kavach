@@ -464,6 +464,11 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 
 <section id="article">
   <h2>Article</h2>
+  <div class="dia-bar" style="justify-content:flex-start;gap:8px;margin:0 0 18px">
+    <button type="button" id="copy-rich" style="white-space:nowrap">Copy article</button>
+    <button type="button" id="copy-md" style="white-space:nowrap">Copy as Markdown</button>
+    <span id="copy-msg" role="status" class="small" style="align-self:center;color:var(--ink-2)"></span>
+  </div>
   <article id="body">
     <h3>Overview</h3>
     <p>Kavach (कवच, "armour") is a free, open-source web app that listens beside an older parent's phone call on speaker. When a scam script starts, it does three things while the call is still going: the screen turns red, Kavach tells the parent out loud in Hindi or English to hang up, and their son or daughter gets an alert on their own phone. It runs live at <a href="https://kavach.amplify.app">kavach.amplify.app</a>, built and deployed with AWS Amplify and the Amplify skill in the AWS Agent Toolkit.</p>
@@ -586,5 +591,54 @@ table.trk th{font-size:12px;white-space:normal;vertical-align:bottom}table.trk t
 (function () {
   var b = document.getElementById('body'); var n = b.innerText.trim().split(/\s+/).length;
   document.getElementById('wc').textContent = '· ' + n + ' words';
+})();
+</script>
+<script>
+// Copy the article: rich text (headings, lists, links survive a paste into the Builder Center
+// editor) or Markdown, for editors that take Markdown.
+(function () {
+  var body = document.getElementById('body'), msg = document.getElementById('copy-msg');
+  function say(t) { msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function () { msg.textContent = ''; }, 2500); }
+  function inline(n) {
+    if (n.nodeType === 3) return n.textContent.replace(/\s+/g, ' ');
+    var t = Array.prototype.map.call(n.childNodes, inline).join('');
+    switch (n.nodeName) {
+      case 'B': case 'STRONG': return '**' + t.trim() + '**';
+      case 'I': case 'EM': return '*' + t.trim() + '*';
+      case 'A': return '[' + t.trim() + '](' + n.href + ')';
+      default: return t;
+    }
+  }
+  function markdown() {
+    return Array.prototype.map.call(body.children, function (el) {
+      if (el.nodeName === 'H3') return '## ' + inline(el).trim();
+      if (el.nodeName === 'UL') return Array.prototype.map.call(el.children, function (li) { return '- ' + inline(li).trim(); }).join('\n');
+      return inline(el).trim();
+    }).join('\n\n') + '\n';
+  }
+  function fallback(text) {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy'); ta.remove(); return ok;
+  }
+  // Selecting the article and copying it keeps headings, lists and links in every browser,
+  // including pages opened from disk, where the async clipboard may refuse rich text.
+  function copySelection() {
+    var sel = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(body); sel.removeAllRanges(); sel.addRange(range);
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    sel.removeAllRanges(); return ok;
+  }
+  document.getElementById('copy-rich').onclick = function () {
+    if (copySelection()) return say('Copied. Paste it into the post.');
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([body.innerHTML], { type: 'text/html' }), 'text/plain': new Blob([body.innerText], { type: 'text/plain' }) })])
+        .then(function () { say('Copied. Paste it into the post.'); }, function () { say('Copy failed: select the article and press Cmd+C.'); });
+    } else say('Copy failed: select the article and press Cmd+C.');
+  };
+  document.getElementById('copy-md').onclick = function () {
+    var md = markdown();
+    (navigator.clipboard ? navigator.clipboard.writeText(md) : Promise.reject()).then(function () { say('Markdown copied.'); }, function () { say(fallback(md) ? 'Markdown copied.' : 'Copy failed.'); });
+  };
+  window.__articleMarkdown = markdown;
 })();
 </script>
