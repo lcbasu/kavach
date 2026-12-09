@@ -1,5 +1,7 @@
 # Kavach · stop the scam call while it is happening
 
+> **Kavach was built for the [AWS Amplify Your Ideas Competition](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae)** (category: #social-good). The scam call stops while it's happening. Free, and open source. Live at **[kavach.amplify.app](https://kavach.amplify.app)**.
+
 **Kavach** (कवच, "armour") listens alongside an elderly parent's phone call. When a "digital arrest", fake-KYC, fake-electricity or other scam script starts, the screen turns red, Kavach tells them out loud in Hindi or English to hang up, and the family gets an alert on their phones, all while the call is still going.
 
 India lost about ₹22,500 crore to cyber fraud in 2025 ([Moneylife](https://moneylife.in/article/fraud-alert-why-seniors-are-in-the-crosshairs/80241.html)). Older people are hit hardest by "digital arrest": a fake police officer keeps them on a video call for hours and has them move their savings into a "safe account". In January 2026 a Delhi couple lost ₹14 crore this way ([Business Today](https://www.businesstoday.in/bt-tv/whats-hot/video/digital-arrest-scam-elderly-delhi-couple-loses-rs-14-crore-in-shocking-cyber-fraud-case-510708-2026-01-13)). Every one of these calls follows a script. Kavach knows the scripts.
