@@ -1,6 +1,6 @@
 # Kavach · stop the scam call while it is happening
 
-> **Kavach was built for the [AWS Amplify Your Ideas Competition](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae)** (category: #social-good). The scam call stops while it's happening. Free, and open source. Live at **[kavach.amplify.app](https://kavach.amplify.app)** · [demo video](https://youtu.be/2f-7ZuLr9js).
+> **Kavach was built for the [AWS Amplify Your Ideas Competition](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae)** (category: #social-good). The scam call stops while it's happening. Free, and open source. Live at **[kavach.amplify.app](https://kavach.amplify.app)** · [demo video](https://youtu.be/2f-7ZuLr9js) · [article on Builder Center](https://builder.aws.com/content/3NEZ4bfSl5Rt1nVAIz8wc0HoEJg/kavach-the-scam-call-stops-while-its-happening).
 
 **Kavach** (कवच, "armour") listens alongside an elderly parent's phone call. When a "digital arrest", fake-KYC, fake-electricity or other scam script starts, the screen turns red, Kavach tells them out loud in Hindi or English to hang up, and the family gets an alert on their phones, all while the call is still going.
 
