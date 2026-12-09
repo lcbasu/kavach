@@ -1,0 +1,42 @@
+TITLE
+Kavach: the scam call stops while it's happening (AWS Amplify, #social-good)
+
+DESCRIPTION
+Every day in India, an older parent picks up a call from "the police". It isn't the police. It's a "digital arrest" scam: they keep him on the line for hours, frightened and alone, until he moves his savings.
+
+Kavach stops that call while it's still happening.
+
+- Set it up once: name who you're protecting and send them one link.
+- On an unknown call, the phone goes on speaker and Kavach shows live captions in Hindi or English.
+- It recognises the scam script as it unfolds, then tells your parent out loud, in their language, to hang up.
+- At the same moment, your phone gets an alert.
+- Got a strange message instead? Paste it or share a screenshot, and Kavach tells you if it's a scam.
+- It keeps nothing: no recording, no account, no phone number.
+
+In a 40-call test, Kavach stopped all 20 scam calls and turned none of the 20 ordinary family calls red.
+
+Built on AWS Amplify, with Amazon Transcribe (Mumbai), Amazon Nova 2 Lite on Amazon Bedrock and Amazon Polly.
+
+Try it: https://kavach.amplify.app
+Code (Apache 2.0): https://github.com/lcbasu/kavach
+
+If money has already gone, call 1930 or report at cybercrime.gov.in.
+
+The voices in the demo call are synthetic. The script follows real cases reported in 2025 and 2026.
+
+#socialgood #AWSAmplify #AmazonBedrock #ScamAwareness #DigitalArrest
+
+CHAPTERS
+0:00 The call
+0:08 The digital arrest scam
+0:18 Kavach
+0:22 Set it up once
+0:30 Listening on speaker
+0:52 It spots the script
+0:59 It speaks up
+1:08 The family is told
+1:15 Check a message
+1:25 Privacy
+1:33 How it's built on AWS
+1:46 Test results
+1:54 Try it

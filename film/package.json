@@ -1,0 +1,13 @@
+{
+  "name": "kavach-film",
+  "private": true,
+  "type": "module",
+  "description": "The Kavach demo film: HTML scenes rendered to 4K, voice, score and the app's own audio.",
+  "scripts": {
+    "stills": "node stills.mjs beats",
+    "build": "./build.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

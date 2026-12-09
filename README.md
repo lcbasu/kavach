@@ -8,6 +8,8 @@ India lost about ₹22,500 crore to cyber fraud in 2025 ([Moneylife](https://mon
 |---|---|
 | ![Kavach home page](docs/img/home.jpg) | ![The demo call turning red](docs/img/demo-caught-hi.jpg) |
 
+**Demo film (2:05):** [watch `film/out/kavach-demo-1080p.mp4`](film/out/kavach-demo-1080p.mp4). The film is code too: its script, scenes, voice and score are in [`film/`](film/README.md), and anyone can rebuild it.
+
 ## What it does
 
 1. **Listens during calls.** Kavach runs on a tablet, an old phone or a laptop next to the parent, with the call on speaker. Hindi, English and Hinglish captions appear about a second behind speech.

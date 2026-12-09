@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kavach · the scam call stops while it's happening</title>
+<style>
+@font-face { font-family: "Inter"; src: url(assets/fonts/inter-latin-var.woff2); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans Devanagari"; src: url(assets/fonts/noto-devanagari.woff2); font-weight: 100 900; }
+:root {
+  --ink: #0f1115; --ink-2: #3a3d45; --ink-3: #6b6f78; --rule: #e7e8eb; --soft: #f5f6f8; --night: #0c0d10;
+  --blue: #1f4fd8; --gold: #f2b441; --alarm: #e0301e; --alarm-deep: #b3200f; --safe: #17a267;
+  --lift: 0 1px 0 var(--rule), 0 40px 90px -50px rgb(15 17 21 / 0.45);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+body { font-family: Inter, "Noto Sans Devanagari", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+.hi { font-family: "Noto Sans Devanagari", Inter, sans-serif; }
+.scene { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: opacity, transform; overflow: hidden; }
+.abs { position: absolute; }
+.bg-white { background: #fff; } .bg-soft { background: var(--soft); } .bg-night { background: var(--night); color: #fff; }
+.h { font-weight: 600; letter-spacing: -0.035em; line-height: 1.04; }
+
+/* ---------- shield mark ---------- */
+.mark { display: block; }
+
+/* ---------- hook ---------- */
+#hook-photo { position: absolute; inset: -40px; background: url(../public/photos/call.webp) center 30% / cover; }
+#hook-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 11 14 / 0.72) 0%, rgb(10 11 14 / 0.35) 45%, rgb(10 11 14 / 0.15) 70%, rgb(10 11 14 / 0.45) 100%); }
+.callcard { position: absolute; left: 1330px; top: 260px; width: 480px; padding: 40px 36px 44px; border-radius: 40px; background: rgb(18 19 23 / 0.86); color: #fff; box-shadow: 0 60px 120px -40px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.08); backdrop-filter: blur(18px); }
+.callcard .lbl { font-size: 26px; color: rgb(255 255 255 / 0.62); font-weight: 500; }
+.callcard .av { width: 128px; height: 128px; border-radius: 50%; background: #2b2e35; display: grid; place-items: center; margin: 34px auto 26px; }
+.callcard .nm { position: relative; font-size: 41px; font-weight: 600; letter-spacing: -0.03em; text-align: center; display: block; width: max-content; margin: 0 auto; }
+.callcard .nm i { position: absolute; left: -6px; right: -6px; top: 53%; height: 5px; border-radius: 3px; background: var(--alarm); transform-origin: left center; transform: scaleX(0); }
+.callcard .no { font-size: 27px; color: rgb(255 255 255 / 0.6); text-align: center; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.callcard .row { display: flex; justify-content: space-between; margin-top: 50px; padding: 0 30px; }
+.callcard .rb { width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; }
+.callcard .rb.no-btn { background: var(--alarm); } .callcard .rb.yes-btn { background: var(--safe); }
+.callcard .tag { position: absolute; right: 32px; top: 32px; font-size: 24px; font-weight: 600; padding: 8px 18px; border-radius: 999px; background: var(--alarm); color: #fff; opacity: 0; white-space: nowrap; }
+
+/* ---------- problem ---------- */
+#pr-top { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 30px; color: rgb(255 255 255 / 0.55); font-weight: 500; }
+#pr-timer { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 210px; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.quote { position: absolute; font-size: 32px; font-weight: 500; padding: 16px 28px; border-radius: 999px; background: rgb(255 255 255 / 0.07); color: rgb(255 255 255 / 0.92); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); white-space: nowrap; opacity: 0; }
+#pr-stat { position: absolute; left: 0; right: 0; top: 790px; text-align: center; opacity: 0; }
+#pr-stat b { font-size: 92px; font-weight: 600; letter-spacing: -0.04em; color: #fff; }
+#pr-stat span { display: block; font-size: 30px; color: rgb(255 255 255 / 0.62); margin-top: 10px; }
+#pr-stat small { display: block; font-size: 20px; color: rgb(255 255 255 / 0.38); margin-top: 10px; }
+
+/* ---------- brand / close ---------- */
+.lockup { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 44px; }
+.lockup .wm { font-size: 190px; font-weight: 600; letter-spacing: -0.055em; }
+.sub { position: absolute; left: 0; right: 0; text-align: center; font-size: 36px; color: var(--ink-3); font-weight: 500; }
+
+/* ---------- app card (setup, check, family) ---------- */
+.card { position: absolute; background: #fff; border-radius: 36px; box-shadow: var(--lift); padding: 56px 60px; }
+.card h1 { font-size: 58px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
+.card .p { font-size: 26px; color: var(--ink-3); line-height: 1.45; margin-top: 14px; }
+.fld { margin-top: 30px; }
+.fld > span { display: block; font-weight: 600; font-size: 24px; color: var(--ink-2); margin-bottom: 11px; }
+.inp { height: 80px; border-radius: 18px; border: 1.5px solid var(--rule); display: flex; align-items: center; padding: 0 26px; font-size: 30px; font-weight: 500; }
+.inp.on { border-color: var(--ink); box-shadow: 0 0 0 5px rgb(15 17 21 / 0.07); }
+.inp .ph { color: #b4b7be; }
+.caret { display: inline-block; width: 2.5px; height: 36px; background: var(--ink); margin-left: 2px; }
+.tgl { display: flex; justify-content: space-between; align-items: center; height: 86px; padding: 0 26px; border-radius: 18px; border: 1.5px solid var(--rule); margin-top: 30px; font-size: 26px; font-weight: 600; color: var(--ink-2); }
+.tgl i { width: 76px; height: 46px; border-radius: 999px; background: var(--safe); position: relative; }
+.tgl i::after { content: ''; position: absolute; top: 5px; left: 35px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }
+.btn { display: flex; align-items: center; justify-content: center; gap: 14px; height: 84px; border-radius: 999px; font-size: 29px; font-weight: 600; white-space: nowrap; }
+.btn.ink { background: var(--ink); color: #fff; } .btn.line { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.btn.white { background: #fff; color: var(--alarm-deep); } .btn.ghost { background: rgb(255 255 255 / 0.18); color: #fff; }
+.linkbox { margin-top: 30px; height: 80px; border-radius: 18px; background: var(--soft); display: flex; align-items: center; padding: 0 26px; font: 500 26px ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink-2); }
+.bubble { position: absolute; width: 600px; padding: 26px 30px 22px; border-radius: 30px 30px 8px 30px; background: #dff5e3; color: #133a20; font-size: 27px; line-height: 1.45; box-shadow: 0 30px 70px -40px rgb(15 17 21 / 0.5); opacity: 0; }
+.bubble small { display: block; text-align: right; font-size: 19px; color: #4f7a5b; margin-top: 8px; }
+.ripple { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 3px solid rgb(15 17 21 / 0.35); opacity: 0; pointer-events: none; }
+
+/* ---------- the parent's phone ---------- */
+.phone { position: absolute; width: 450px; height: 920px; padding: 14px; border-radius: 66px; background: #050507; box-shadow: 0 80px 140px -50px rgb(0 0 0 / 0.85), 0 0 0 1.5px rgb(255 255 255 / 0.10); }
+.ls { position: relative; height: 100%; border-radius: 53px; overflow: hidden; color: #fff; background: #15171c; padding: 40px 30px 34px; display: flex; flex-direction: column; --mark-ink: #15171c; }
+.ls-top { display: flex; align-items: center; gap: 12px; font-size: 21px; }
+.ls-top b { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.ls-top .who { opacity: 0.72; } .ls-top .clk { margin-left: auto; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.ls-layer { position: absolute; left: 30px; right: 30px; top: 96px; bottom: 34px; display: flex; flex-direction: column; }
+.ls-ring { align-self: center; width: 196px; height: 196px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / 0.06); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.08); margin-top: 26px; color: var(--gold); }
+.pillst { align-self: center; display: inline-flex; gap: 11px; align-items: center; padding: 9px 20px; border-radius: 999px; font-weight: 600; font-size: 22px; margin-top: 26px; white-space: nowrap; }
+.pillst.green { background: rgb(23 162 103 / 0.16); color: #7fdcb0; } .pillst.amber { background: rgb(232 154 12 / 0.2); color: #ffcf73; }
+.pillst .d { width: 11px; height: 11px; border-radius: 50%; background: currentColor; }
+.ls-hint { text-align: center; font-size: 22px; opacity: 0.72; line-height: 1.45; margin-top: 20px; }
+.ls-startbtn { margin-top: auto; height: 86px; border-radius: 999px; background: #fff; color: var(--ink); display: grid; place-items: center; font-size: 27px; font-weight: 600; }
+.ls-caps { position: absolute; left: 30px; right: 30px; bottom: 34px; height: 370px; border-radius: 26px; background: rgb(255 255 255 / 0.05); padding: 22px 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; font-family: "Noto Sans Devanagari", Inter, sans-serif; font-size: 22px; line-height: 1.5; }
+.ls-caps p { color: rgb(255 255 255 / 0.55); } .ls-caps p.now { color: #fff; }
+.ls-caps mark { background: rgb(242 180 65 / 0.28); color: #ffe2a6; border-radius: 5px; padding: 0 3px; }
+.ls-amber-t { font-size: 36px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.12; margin-top: 22px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.chips li { padding: 7px 14px; border-radius: 12px; font-size: 18.5px; font-weight: 500; background: rgb(255 255 255 / 0.12); }
+.ls-stop { font-size: 70px; font-weight: 600; letter-spacing: -0.045em; line-height: 0.98; margin-top: 18px; }
+.speaking { align-self: flex-start; display: inline-flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: rgb(0 0 0 / 0.18); font-size: 20px; font-weight: 600; margin-top: 22px; }
+.wave { display: inline-flex; gap: 3px; align-items: center; height: 20px; } .wave i { width: 3.5px; border-radius: 2px; background: #fff; }
+.ls-say { font-size: 21.5px; line-height: 1.42; margin-top: 18px; opacity: 0.95; }
+.ls-fam { font-size: 22px; font-weight: 600; margin-top: 20px; }
+.ls-acts { margin-top: auto; display: grid; gap: 12px; } .ls-acts .btn { height: 72px; font-size: 24px; }
+
+/* left panel in the phone scene */
+#ph-photo { position: absolute; left: 150px; top: 200px; width: 700px; height: 680px; border-radius: 36px; background: url(../public/photos/tablet.webp) center / cover; box-shadow: var(--lift); }
+#ph-sub { position: absolute; left: 150px; top: 330px; width: 780px; }
+#ph-sub .hi { font-size: 50px; font-weight: 600; line-height: 1.35; color: #fff; }
+#ph-sub .en { font-size: 32px; color: rgb(255 255 255 / 0.6); line-height: 1.4; margin-top: 22px; }
+#ph-sub .lbl { font-size: 24px; color: rgb(255 255 255 / 0.45); margin-bottom: 26px; display: flex; gap: 12px; align-items: center; }
+#ph-risk { position: absolute; left: 150px; top: 250px; width: 760px; }
+#ph-risk .lbl { font-size: 26px; color: rgb(255 255 255 / 0.55); }
+#ph-risk .num { font-size: 170px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; margin-top: 8px; font-variant-numeric: tabular-nums; }
+#ph-risk .bar { height: 14px; border-radius: 7px; background: rgb(255 255 255 / 0.1); margin-top: 22px; overflow: hidden; }
+#ph-risk .bar i { display: block; height: 100%; border-radius: 7px; }
+#ph-risk ul { list-style: none; margin-top: 46px; display: grid; gap: 18px; }
+#ph-risk li { display: flex; gap: 18px; align-items: center; font-size: 30px; font-weight: 500; opacity: 0; }
+#ph-risk li i { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+.subt { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; opacity: 0; }
+.subt span { display: inline-block; padding: 14px 28px; border-radius: 16px; background: rgb(0 0 0 / 0.62); color: #fff; font-size: 36px; font-weight: 500; }
+
+/* ---------- family ---------- */
+.fphone { position: absolute; left: 250px; top: 80px; width: 450px; height: 920px; padding: 14px; border-radius: 66px; background: #050507; box-shadow: 0 80px 140px -50px rgb(15 17 21 / 0.55); }
+.fphone .scr { height: 100%; border-radius: 53px; overflow: hidden; background: url(../public/photos/smile.webp) center / cover; position: relative; }
+.fphone .scr::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(10 11 14 / 0.25), rgb(10 11 14 / 0.55)); }
+.fphone .time { position: absolute; left: 0; right: 0; top: 120px; text-align: center; color: #fff; font-size: 104px; font-weight: 600; letter-spacing: -0.04em; z-index: 1; }
+.fphone .date { position: absolute; left: 0; right: 0; top: 84px; text-align: center; color: rgb(255 255 255 / 0.85); font-size: 24px; font-weight: 500; z-index: 1; }
+.notif { position: absolute; left: 22px; right: 22px; top: 300px; z-index: 2; background: rgb(250 250 252 / 0.96); border-radius: 30px; padding: 22px 22px; display: flex; gap: 16px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); opacity: 0; }
+.notif .ic { width: 58px; height: 58px; border-radius: 15px; background: var(--ink); display: grid; place-items: center; flex: none; color: var(--gold); --mark-ink: var(--ink); }
+.notif b { display: block; font-size: 22px; font-weight: 600; line-height: 1.3; }
+.notif p { font-size: 20px; color: var(--ink-2); line-height: 1.4; margin-top: 4px; }
+.notif .ap { font-size: 17px; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 6px; }
+.evrow { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 500; margin-top: 26px; padding: 22px 24px; border-radius: 18px; background: #fdf0ee; color: var(--alarm-deep); opacity: 0; }
+.evrow i { width: 14px; height: 14px; border-radius: 50%; background: var(--alarm); }
+.evrow small { margin-left: auto; font-size: 22px; color: var(--ink-3); }
+
+/* ---------- check ---------- */
+.ta { margin-top: 18px; min-height: 230px; border-radius: 20px; border: 1.5px solid var(--rule); padding: 24px 26px; font-size: 29px; line-height: 1.5; color: var(--ink); }
+.ta.on { border-color: var(--ink); box-shadow: 0 0 0 5px rgb(15 17 21 / 0.07); }
+.verdict h1 { color: var(--alarm-deep); display: flex; align-items: center; gap: 18px; }
+.verdict h1 i { width: 22px; height: 22px; border-radius: 50%; background: var(--alarm); }
+.verdict .why { font-size: 30px; line-height: 1.5; color: var(--ink); margin-top: 24px; }
+.vchips { list-style: none; display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.vchips li { padding: 8px 18px; border-radius: 999px; background: var(--soft); color: var(--ink-2); font-size: 23px; font-weight: 500; opacity: 0; }
+
+/* ---------- privacy ---------- */
+#pv-photo { position: absolute; left: 150px; top: 130px; width: 640px; height: 820px; border-radius: 40px; background: url(../public/photos/smile.webp) center / cover; }
+.fact { position: absolute; left: 920px; width: 860px; display: flex; gap: 28px; opacity: 0; }
+.fact .ck { width: 60px; height: 60px; border-radius: 50%; background: #e6f5ee; color: var(--safe); display: grid; place-items: center; flex: none; }
+.fact b { display: block; font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+.fact span { display: block; font-size: 27px; line-height: 1.45; color: var(--ink-3); margin-top: 8px; }
+
+/* ---------- AWS ---------- */
+.node { position: absolute; width: 340px; padding: 24px 26px; border-radius: 24px; background: #16181d; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.08); color: #fff; opacity: 0.35; }
+.node b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.node span { display: block; font-size: 21px; color: rgb(255 255 255 / 0.55); margin-top: 6px; line-height: 1.35; }
+.node.on { background: #1d2028; box-shadow: inset 0 0 0 2px var(--gold); }
+#aws-svg { position: absolute; inset: 0; }
+#aws-title { position: absolute; left: 150px; top: 90px; font-size: 30px; color: rgb(255 255 255 / 0.55); font-weight: 500; }
+#aws-region { position: absolute; left: 150px; bottom: 80px; font-size: 24px; padding: 10px 20px; border-radius: 999px; background: rgb(255 255 255 / 0.08); color: rgb(255 255 255 / 0.75); }
+
+/* ---------- proof ---------- */
+.big { position: absolute; top: 300px; width: 820px; white-space: nowrap; text-align: center; }
+.big b { display: block; font-size: 220px; font-weight: 600; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.big span { display: block; font-size: 38px; color: var(--ink-2); margin-top: 26px; font-weight: 500; }
+#pf-note { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-size: 26px; color: var(--ink-3); }
+#pf-note code { font: 500 24px ui-monospace, "SF Mono", Menlo, monospace; background: var(--soft); padding: 4px 12px; border-radius: 8px; color: var(--ink-2); }
+
+/* close */
+.cta { position: absolute; left: 0; right: 0; top: 760px; display: flex; justify-content: center; gap: 22px; }
+.cta .btn { height: 88px; padding: 0 40px; font-size: 32px; }
+.small { position: absolute; left: 0; right: 0; top: 900px; text-align: center; font-size: 25px; color: var(--ink-3); }
+
+#cursor { position: absolute; left: 0; top: 0; width: 46px; height: 46px; z-index: 50; pointer-events: none; opacity: 0; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.3)); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · hook -->
+<section class="scene" id="s-hook">
+  <div id="hook-photo"></div><div id="hook-shade"></div>
+  <div class="callcard" id="callcard">
+    <div class="lbl">Incoming call</div>
+    <div class="av"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#9ba0aa" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+    <div class="tag" id="hook-tag">Not the police</div>
+    <span class="nm">Mumbai Crime Branch<i id="hook-strike"></i></span>
+    <div class="no">+91 22 4018 •• 41</div>
+    <div class="row">
+      <div class="rb no-btn"><svg width="50" height="50" viewBox="0 0 24 24" fill="#fff" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+      <div class="rb yes-btn"><svg width="50" height="50" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · problem -->
+<section class="scene bg-night" id="s-problem">
+  <div id="pr-top">Call in progress · Mumbai Crime Branch</div>
+  <div id="pr-timer">00:00:41</div>
+  <div class="quote" id="q0" style="left:150px;top:150px">“You are under digital arrest.”</div>
+  <div class="quote" id="q1" style="right:150px;top:170px">“Tell no one at home.”</div>
+  <div class="quote" id="q2" style="left:220px;top:640px">“Do not hang up.”</div>
+  <div class="quote" id="q3" style="right:170px;top:620px">“Move your savings to a safe account.”</div>
+  <div id="pr-stat"><b>₹22,500 crore</b><span>lost to cyber fraud in India in 2025</span><small>Source: Moneylife, citing government data</small></div>
+</section>
+
+<!-- 3 · brand -->
+<section class="scene bg-white" id="s-brand">
+  <div class="lockup" style="top:330px"><div id="br-mark"></div><div class="wm" id="br-wm">Kavach</div></div>
+  <div class="sub" id="br-sub" style="top:640px"><span class="hi">कवच</span> means armour</div>
+</section>
+
+<!-- 4 · setup -->
+<section class="scene bg-soft" id="s-setup">
+  <div class="card" id="su-form" style="left:560px;top:80px;width:800px">
+    <h1>Who are you protecting?</h1>
+    <div class="fld"><span>Their name, as you call them</span><div class="inp" id="su-in1"></div></div>
+    <div class="fld"><span>Language Kavach speaks to them</span><div class="inp hi" style="justify-content:space-between">हिन्दी<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6b6f78" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></div></div>
+    <div class="fld"><span>Your name</span><div class="inp" id="su-in2"></div></div>
+    <div class="tgl">Alert me on this phone<i></i></div>
+    <div class="btn ink" id="su-create" style="margin-top:34px">Create the link</div>
+  </div>
+  <div class="card" id="su-share" style="left:560px;top:190px;width:800px;opacity:0">
+    <h1>Papa is protected</h1>
+    <div class="p">Open it once on the tablet or laptop near Papa. It remembers the rest.</div>
+    <div class="linkbox">kavach.amplify.app/#join/tHKpGRLx…</div>
+    <div style="display:flex;gap:16px;margin-top:30px"><div class="btn ink" id="su-wa" style="flex:1">Send on WhatsApp</div><div class="btn line" style="width:220px">Copy link</div></div>
+  </div>
+  <div class="bubble" id="su-bubble" style="left:1210px;top:700px">Papa, please open this on the tablet once. It warns you if a phone call is a scam: kavach.amplify.app/#join/…<small>12:41 ✓✓</small></div>
+</section>
+
+<!-- 5 · the parent's phone: listen, the call, signals, stop, the spoken warning -->
+<section class="scene bg-night" id="s-phone">
+  <div id="ph-photo"></div>
+  <div id="ph-sub"><div class="lbl"><span class="wave" id="ph-subwave"><i></i><i></i><i></i><i></i></span> On speaker · the caller</div><div class="hi" id="ph-sub-hi"></div><div class="en" id="ph-sub-en"></div></div>
+  <div id="ph-warn" style="position:absolute;left:150px;top:300px;width:820px;opacity:0"><div class="lbl" style="font-size:24px;color:rgb(255 255 255 / 0.5);display:flex;gap:12px;align-items:center;margin-bottom:26px"><span class="wave" id="ph-warnwave"><i></i><i></i><i></i><i></i></span> Kavach, out loud</div><div class="hi" style="font-size:58px;font-weight:600;line-height:1.35">रुकिए। यह ठगी वाली कॉल है। अभी फ़ोन काट दीजिए।</div><div style="font-size:34px;color:rgb(255 255 255 / 0.62);line-height:1.4;margin-top:24px">Stop. This is a scam call. Hang up the phone now.</div></div>
+  <div id="ph-risk"><div class="lbl">Scam risk</div><div class="num" id="rk-num">34</div><div class="bar"><i id="rk-bar"></i></div><ul id="rk-list"></ul></div>
+  <div class="phone" id="ph" style="left:1230px;top:80px"><div class="ls" id="ls">
+    <div class="ls-top"><b><span id="ls-mk"></span>Kavach</b><span class="who">Protecting Papa</span><span class="clk" id="ls-clk"></span></div>
+    <div class="ls-layer" id="ls-g">
+      <div class="ls-ring" id="ls-ring"></div>
+      <span class="pillst green" id="ls-gp"><span class="d"></span><span id="ls-gpt">Kavach is ready</span></span>
+      <div class="ls-hint" id="ls-hint">When an unknown call comes, put the phone on speaker and press the button.</div>
+      <div class="ls-startbtn" id="ls-start">Start listening</div>
+    </div>
+    <div class="ls-layer" id="ls-a" style="opacity:0">
+      <span class="pillst amber" style="align-self:flex-start;margin-top:4px"><span class="d"></span>Be careful</span>
+      <div class="ls-amber-t">This caller is following a scam pattern</div>
+      <ul class="chips" id="ls-ach"></ul>
+    </div>
+    <div class="ls-caps" id="ls-caps"></div>
+    <div class="ls-layer" id="ls-r" style="opacity:0">
+      <div class="ls-stop">Stop! This is fraud.</div>
+      <span class="speaking" id="ls-spk"><span class="wave" id="ls-wave"><i></i><i></i><i></i><i></i></span>Kavach is speaking</span>
+      <div class="ls-say">There is no digital arrest in Indian law. Real police never arrest anyone on a video call, and never ask for money.</div>
+      <ul class="chips" id="ls-rch"></ul>
+      <div class="ls-fam">Amit has been told.</div>
+      <div class="ls-acts"><div class="btn white">I hung up</div><div class="btn ghost">It was a real call</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 6 · family -->
+<section class="scene bg-soft" id="s-family">
+  <div class="fphone" id="fph"><div class="scr">
+    <div class="date">Wednesday 9 December</div><div class="time">12:44</div>
+    <div class="notif" id="fm-notif"><div class="ic" id="fm-ic"></div><div style="flex:1"><div class="ap"><span>Kavach</span><span>now</span></div><b>Papa may be on a scam call right now</b><p>A “digital arrest” script, 3 min into the call. Kavach told Papa to hang up. Call now.</p></div></div>
+  </div></div>
+  <div class="card" id="fm-card" style="left:860px;top:250px;width:860px">
+    <h1>Papa is protected</h1>
+    <div class="p" style="margin-top:34px;font-weight:600;color:var(--ink-2)">Recent warnings</div>
+    <div class="evrow" id="fm-ev"><i></i>Warning: “digital arrest”<small>9 Dec, 12:44 pm</small></div>
+    <div class="btn ink" id="fm-call" style="margin-top:34px;opacity:0"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call Papa</div>
+  </div>
+</section>
+
+<!-- 7 · check a message -->
+<section class="scene bg-soft" id="s-check">
+  <div class="card" id="ck-in" style="left:460px;top:130px;width:1000px">
+    <h1>Something feels off? Show Kavach.</h1>
+    <div class="fld"><span>Paste the message, or describe the call</span><div class="ta" id="ck-ta"></div></div>
+    <div style="display:flex;gap:16px;margin-top:28px"><div class="btn line" style="width:330px">Add a screenshot</div><div class="btn ink" id="ck-go" style="flex:1">Check it</div></div>
+  </div>
+  <div class="card verdict" id="ck-out" style="left:460px;top:170px;width:1000px;opacity:0">
+    <h1><i></i>This is a scam</h1>
+    <div class="why">This is a classic KYC scam. Banks never block accounts and demand an OTP over the phone or via a link. Do not click the link or share the OTP; visit your branch in person.</div>
+    <ul class="vchips" id="ck-ch"><li>account will be blocked</li><li>update KYC now</li><li>share the OTP</li></ul>
+    <div style="display:flex;gap:16px;margin-top:36px"><div class="btn ink" id="ck-listen" style="width:240px"><span class="wave" id="ck-wave" style="display:none"><i></i><i></i><i></i><i></i></span>Listen</div><div class="btn line" style="width:300px">Check another</div></div>
+  </div>
+</section>
+
+<!-- 8 · privacy -->
+<section class="scene bg-white" id="s-privacy">
+  <div id="pv-photo"></div>
+  <div class="fact" id="pv0" style="top:230px"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><div><b>No recording</b><span>Audio goes straight to Amazon Transcribe in Mumbai and is not stored.</span></div></div>
+  <div class="fact" id="pv1" style="top:450px"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><div><b>No account, no phone number</b><span>The family link is a secret key. Kavach keeps its fingerprint, not the key.</span></div></div>
+<div class="fact" id="pv2" style="top:670px"><div class="ck"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><div><b>Captions stay on the device</b><span>Only the last 90 seconds of text are scored, then dropped.</span></div></div>
+  </section>
+
+<!-- 9 · AWS -->
+<section class="scene bg-night" id="s-aws">
+  <div id="aws-title">How Kavach works</div>
+  <svg id="aws-svg" width="1920" height="1080"></svg>
+  <div class="node" id="n-phone" style="left:150px;top:470px;width:300px"><b>Parent's phone</b><span>The browser, on speaker</span></div>
+  <div class="node" id="n-tr" style="left:620px;top:200px"><b>Amazon Transcribe</b><span>Live Hindi and English captions, Mumbai</span></div>
+  <div class="node" id="n-api" style="left:620px;top:470px"><b>AWS Amplify</b><span>Hosting and the API</span></div>
+  <div class="node" id="n-db" style="left:620px;top:740px"><b>Amplify database</b><span>Family links, as fingerprints</span></div>
+  <div class="node" id="n-nova" style="left:1130px;top:200px"><b>Amazon Nova 2 Lite</b><span>On Amazon Bedrock, reads the script</span></div>
+  <div class="node" id="n-polly" style="left:1130px;top:470px"><b>Amazon Polly</b><span>The spoken warning, Hindi and English</span></div>
+  <div class="node" id="n-push" style="left:1130px;top:740px"><b>Web Push</b><span>The alert on the family's phone</span></div>
+  <div class="node" id="n-fam" style="left:1560px;top:740px;width:220px"><b>Family</b><span>Amit's phone</span></div>
+  <div id="aws-region">ap-south-1 · Mumbai</div>
+</section>
+
+<!-- 10 · proof -->
+<section class="scene bg-white" id="s-proof">
+  <div class="big" id="pf-a" style="left:140px"><b id="pf-an">0 / 20</b><span>scam calls stopped</span></div>
+  <div class="big" id="pf-b" style="left:960px"><b id="pf-bn">0 / 20</b><span>family calls turned red</span></div>
+  <div id="pf-note">A 40-call test: 20 scripted scams, 20 ordinary family calls. Run it yourself with <code>npm run eval</code></div>
+</section>
+
+<!-- 11 · close -->
+<section class="scene bg-white" id="s-close">
+  <div class="lockup" style="top:250px"><div id="cl-mark"></div><div class="wm" id="cl-wm">Kavach</div></div>
+  <div class="sub" id="cl-line" style="top:560px;font-size:52px;color:var(--ink);font-weight:600;letter-spacing:-0.03em">The scam call stops while it’s happening.</div>
+  <div class="cta" id="cl-cta"><div class="btn ink">kavach.amplify.app</div><div class="btn line">github.com/lcbasu/kavach</div></div>
+  <div class="small" id="cl-small">Free and open source · Apache 2.0 · Built on AWS Amplify</div>
+</section>
+
+<svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5v17.2l4.7-4.4 3 6.9 3.1-1.4-3-6.7 6.5-.4z" fill="#fff" stroke="#0f1115" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<div class="ripple" id="ripple"></div>
+</div>
+<script src="vo/durations.js"></script>
+<script src="vo/words.js"></script>
+<script src="vo/call.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

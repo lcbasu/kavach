@@ -1,0 +1,31 @@
+{
+  "voice": "ElevenLabs Rachelle (G3Il95iGz0lclzMySk7L), eleven_v3",
+  "scenes": [
+    {"id": "hook", "tag": "serious", "line": "Every day in India, an older parent picks up a call from the police. Except, it isn't the police.",
+     "shows": "A man on his phone; an incoming call from 'Mumbai Crime Branch'; the caller name is struck through."},
+    {"id": "problem", "tag": "concerned", "line": "It's a digital arrest scam. They keep him on the line for hours, frightened and alone, until he moves his savings.",
+     "shows": "A call timer racing into hours, the script's lines around it, and the real loss figure."},
+    {"id": "brand", "tag": "warm", "line": "Kavach stops that call, while it's still happening.",
+     "shows": "The Kavach shield and wordmark."},
+    {"id": "setup", "tag": "warm", "line": "Set it up once. Tell Kavach who you're protecting, and send them one link on WhatsApp.",
+     "shows": "The real Protect form filled in, the link created and sent on WhatsApp."},
+    {"id": "listen", "tag": "calm", "line": "When an unknown number calls, Papa puts it on speaker. Kavach listens, and shows live captions, in Hindi or English.",
+     "shows": "The parent's listening screen, green, captions streaming as the real scam call plays."},
+    {"id": "signals", "tag": "confident", "line": "It recognises the script as it unfolds. The police claim, the threat, the secrecy, the safe account.",
+     "shows": "The screen turns amber; each signal appears as it is said; risk climbs."},
+    {"id": "stop", "tag": "confident", "line": "The moment it's sure, it tells him. Out loud.",
+     "shows": "The screen turns red, and Kavach's real Hindi warning plays, with English subtitles."},
+    {"id": "family", "tag": "warm", "line": "At the same moment, your phone buzzes, so you can call him before he pays.",
+     "shows": "The family phone gets the alert; the warning appears in the family log."},
+    {"id": "check", "tag": "confident", "line": "A strange message instead? Paste it, or share a screenshot. Kavach tells you if it's a scam, and reads the answer aloud.",
+     "shows": "The real Check page: a fake KYC text pasted, 'This is a scam' with its signals."},
+    {"id": "privacy", "tag": "reassuring", "line": "It hears everything, and keeps nothing. No recording, no account, no phone number.",
+     "shows": "A parent smiling on the phone; three privacy facts."},
+    {"id": "aws", "tag": "confident", "line": "Kavach runs on AWS Amplify. Amazon Transcribe in Mumbai writes the captions, Amazon Nova on Bedrock reads the script, and Amazon Polly gives it a voice.",
+     "shows": "The architecture, with a call travelling through it."},
+    {"id": "proof", "tag": "confident", "line": "In our test of forty calls, it stopped every scam, and never once turned a family call red.",
+     "shows": "20 of 20 scams stopped, 0 of 20 family calls turned red."},
+    {"id": "close", "tag": "excited", "line": "Kavach. The scam call stops, while it's happening. Free, and open source.",
+     "shows": "Shield, Kavach, the line, kavach.amplify.app and the GitHub repo."}
+  ]
+}

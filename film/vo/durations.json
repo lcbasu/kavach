@@ -1,0 +1,54 @@
+[
+ {
+  "id": "hook",
+  "seconds": 6.81
+ },
+ {
+  "id": "problem",
+  "seconds": 7.41
+ },
+ {
+  "id": "brand",
+  "seconds": 2.95
+ },
+ {
+  "id": "setup",
+  "seconds": 4.92
+ },
+ {
+  "id": "listen",
+  "seconds": 8.13
+ },
+ {
+  "id": "signals",
+  "seconds": 6.3
+ },
+ {
+  "id": "stop",
+  "seconds": 2.67
+ },
+ {
+  "id": "family",
+  "seconds": 3.95
+ },
+ {
+  "id": "check",
+  "seconds": 8.03
+ },
+ {
+  "id": "privacy",
+  "seconds": 6.81
+ },
+ {
+  "id": "aws",
+  "seconds": 11.48
+ },
+ {
+  "id": "proof",
+  "seconds": 6.17
+ },
+ {
+  "id": "close",
+  "seconds": 6.88
+ }
+]

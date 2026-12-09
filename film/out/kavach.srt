@@ -1,0 +1,127 @@
+1
+00:00:00,650 --> 00:00:05,474
+Every day in India, an older parent picks up a call from the police.
+
+2
+00:00:05,474 --> 00:00:07,460
+Except, it isn't the police.
+
+3
+00:00:08,460 --> 00:00:10,231
+It's a digital arrest scam.
+
+4
+00:00:10,231 --> 00:00:15,870
+They keep him on the line for hours, frightened and alone, until he moves his savings.
+
+5
+00:00:18,370 --> 00:00:21,320
+Kavach stops that call, while it's still happening.
+
+6
+00:00:22,720 --> 00:00:23,588
+Set it up once.
+
+7
+00:00:23,588 --> 00:00:27,640
+Tell Kavach who you're protecting, and send them one link on WhatsApp.
+
+8
+00:00:30,840 --> 00:00:34,658
+When an unknown number calls, Papa puts it on speaker.
+
+9
+00:00:34,658 --> 00:00:38,970
+Kavach listens, and shows live captions, in Hindi or English.
+
+10
+00:00:40,120 --> 00:00:42,200
+[Caller, in Hindi] From now on, you are under digital arrest.
+
+11
+00:00:42,600 --> 00:00:45,097
+[Caller, in Hindi] Lock the room.
+
+12
+00:00:45,097 --> 00:00:46,610
+Tell no one at home,
+
+13
+00:00:47,010 --> 00:00:51,150
+[Caller, in Hindi] and do not hang up, or the local police will pick you up right now.
+
+14
+00:00:52,400 --> 00:00:54,882
+It recognises the script as it unfolds.
+
+15
+00:00:54,882 --> 00:00:58,700
+The police claim, the threat, the secrecy, the safe account.
+
+16
+00:00:59,800 --> 00:01:01,924
+The moment it's sure, it tells him.
+
+17
+00:01:01,924 --> 00:01:02,470
+Out loud.
+
+18
+00:01:02,970 --> 00:01:04,734
+[Kavach, in Hindi] Stop.
+
+19
+00:01:04,734 --> 00:01:06,203
+This is a scam call.
+
+20
+00:01:06,203 --> 00:01:07,820
+Hang up the phone now.
+
+21
+00:01:09,120 --> 00:01:13,070
+At the same moment, your phone buzzes, so you can call him before he pays.
+
+22
+00:01:15,670 --> 00:01:17,439
+A strange message instead?
+
+23
+00:01:17,439 --> 00:01:19,617
+Paste it, or share a screenshot.
+
+24
+00:01:19,617 --> 00:01:23,700
+Kavach tells you if it's a scam, and reads the answer aloud.
+
+25
+00:01:25,700 --> 00:01:28,979
+It hears everything, and keeps nothing.
+
+26
+00:01:28,979 --> 00:01:32,510
+No recording, no account, no phone number.
+
+27
+00:01:33,710 --> 00:01:35,763
+Kavach runs on AWS Amplify.
+
+28
+00:01:35,763 --> 00:01:45,190
+Amazon Transcribe in Mumbai writes the captions, Amazon Nova on Bedrock reads the script, and Amazon Polly gives it a voice.
+
+29
+00:01:46,790 --> 00:01:52,960
+In our test of forty calls, it stopped every scam, and never once turned a family call red.
+
+30
+00:01:54,560 --> 00:01:55,238
+Kavach.
+
+31
+00:01:55,238 --> 00:01:59,308
+The scam call stops, while it's happening.
+
+32
+00:01:59,308 --> 00:02:01,440
+Free, and open source.
