@@ -107,24 +107,44 @@ export function ListenScreen({ t, lang, state, parentName, family, speaking, dem
 }
 
 /** Plays the spoken warning twice, loud, and reports while it is speaking. */
+// An empty WAV: playing it inside a click unlocks the element, so a warning that arrives
+// seconds later can still play on Safari and on phones.
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+
+/** Unlocks an audio element during a click, for sound that starts later. */
+export function unlockAudio(el: HTMLAudioElement) {
+  const src = el.src
+  el.muted = true
+  el.src = SILENT
+  void el.play().catch(() => {}).finally(() => {
+    el.pause()
+    el.muted = false
+    if (src) el.src = src
+  })
+}
+
 export function useWarningVoice() {
   const [speaking, setSpeaking] = useState(false)
-  const audio = useRef<HTMLAudioElement | null>(null)
+  // One element for every warning, unlocked by the click that started listening.
+  const el = useRef<HTMLAudioElement | null>(null)
+  const url = useRef<string | null>(null)
+  const audio = () => (el.current ??= new Audio())
+  const unlock = () => unlockAudio(audio())
   const play = async (blob: Promise<Blob>) => {
     try {
-      const url = URL.createObjectURL(await blob)
-      const a = new Audio(url)
-      audio.current?.pause()
-      audio.current = a
+      const a = audio()
+      const next = URL.createObjectURL(await blob)
+      a.pause()
+      if (url.current) URL.revokeObjectURL(url.current)
+      url.current = next
+      a.src = next
+      a.muted = false
       a.volume = 1
       setSpeaking(true)
       let left = 2
       a.onended = () => {
-        if (--left > 0 && audio.current === a) setTimeout(() => void a.play(), 700)
-        else {
-          setSpeaking(false)
-          URL.revokeObjectURL(url)
-        }
+        if (--left > 0 && a.src === next) setTimeout(() => void a.play().catch(() => setSpeaking(false)), 700)
+        else setSpeaking(false)
       }
       await a.play()
     } catch {
@@ -132,9 +152,9 @@ export function useWarningVoice() {
     }
   }
   const stop = () => {
-    audio.current?.pause()
-    audio.current = null
+    el.current?.pause()
+    if (el.current) el.current.onended = null
     setSpeaking(false)
   }
-  return { speaking, play, stop }
+  return { speaking, play, stop, unlock }
 }

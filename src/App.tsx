@@ -3,7 +3,7 @@ import './App.css'
 import { T, fill, type Dict, type Lang } from './i18n'
 import { api, ApiError, type CheckResult, type CircleInfo } from './api'
 import { useListener, type ListenState } from './listener'
-import { ListenScreen, useWarningVoice } from './Listen'
+import { ListenScreen, unlockAudio, useWarningVoice } from './Listen'
 import { currentSubscription, device, pushSupport, subscribe, useDevice } from './store'
 import { Dot, Shield, minutesSince } from './ui'
 
@@ -216,14 +216,17 @@ function Demo({ t, lang }: { t: Dict; lang: Lang }) {
   const play = async () => {
     setBusy(true)
     voice.stop()
+    // Unlock both speakers inside the click; the call starts after decoding, the warning later still.
+    voice.unlock()
+    const a = new Audio('/demo/scam-call-hi.mp3')
+    unlockAudio(a)
+    audio.current = a
     try {
       const data = await (await fetch('/demo/scam-call-hi.mp3')).arrayBuffer()
-      const a = new Audio('/demo/scam-call-hi.mp3')
-      audio.current = a
       await start({
         kind: 'file', data, demo: true,
         // Start the speaker and the stream together, so captions follow the voice.
-        onDecoded: () => { void a.play() },
+        onDecoded: () => { a.muted = false; if (!a.src.endsWith('/demo/scam-call-hi.mp3')) a.src = '/demo/scam-call-hi.mp3'; void a.play().catch(() => {}) },
       })
     } finally {
       setBusy(false)
@@ -277,6 +280,7 @@ function ListenPage({ t, lang }: { t: Dict; lang: Lang }) {
   })
 
   const begin = async () => {
+    voice.unlock()
     try { wake.current = await navigator.wakeLock?.request('screen') } catch { /* not supported: the note asks to keep the screen on */ }
     await start({ kind: 'mic' })
   }
@@ -533,6 +537,7 @@ function Check({ t, lang }: { t: Dict; lang: Lang }) {
   const rec = useListener({ onEnd: (s) => heard.current?.(s) })
 
   const run = async (words: string, img?: { file: File }) => {
+    voice.unlock()
     setBusy('reading')
     setErr(null)
     try {
