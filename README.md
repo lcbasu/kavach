@@ -37,7 +37,7 @@ flowchart LR
 - **Audio never touches the server.** Amplify Hosting has a 60-second request limit and no WebSockets, so the server signs a 5-minute Transcribe streaming URL and the browser streams to AWS directly (`server/transcribe.ts`, `src/transcribe.ts`).
 - **Rules first, the model second.** Rules run in the browser too, so a dropped network never silences a red. Nova can raise amber to red when it is confident, and it pulls a rules red down to amber when it sees a family member talking *about* scams (`server/score.ts`).
 - **Least privilege.** Each environment's IAM role can only stream to Transcribe, call one Bedrock model, synthesize speech with Polly and write its own logs (`scripts/setup-aws.sh`).
-- **Cost guards.** Every endpoint has per-IP and global daily caps (`server/limits.ts`), listening stops after 30 minutes, and the home-page demo plays a recording.
+- **Cost guards.** Every endpoint has per-caller and global daily caps, bounding the worst day at about $35 (`server/limits.ts`), listening stops after 30 minutes, and the home-page demo plays a recording.
 
 ## Accuracy
 
@@ -108,7 +108,14 @@ List prices for Mumbai (ap-south-1) from the AWS Price List API, 9 December 2026
 
 **A typical 5-minute scam call costs about $0.10. An hour of continuous listening costs at most about $1.20.** Everything the whole build has used so far (744 Nova calls, 5,581 Polly characters, every test call and the 40-call evaluation) comes to under $1 at these prices.
 
-Each caller has a daily allowance and the whole app has a daily ceiling ([`server/limits.ts`](server/limits.ts)), so an abusive visitor can't run up an open-ended bill. Set the ceilings with `LIMIT_*_PER_DAY` to match your budget.
+Each caller has a daily allowance and the whole app has a daily ceiling ([`server/limits.ts`](server/limits.ts)). Even if every ceiling is hit, the AI services cost at most about $35 a day: 25 hours of Transcribe ($15), 20,000 Nova calls ($13) and 3,000 spoken warnings ($7). Set the ceilings with `LIMIT_*_PER_DAY` to match your budget.
+
+## Security
+
+- **Content-Security-Policy** on every built page ([`vite.config.ts`](vite.config.ts)): scripts only from the site itself, connections only to the API, Transcribe and the film CDN, no plugins, no `<base>` changes.
+- **No audio on the server**: the browser streams to Transcribe over a presigned, five-minute WebSocket URL.
+- **Least-privilege IAM** per environment ([`scripts/setup-aws.sh`](scripts/setup-aws.sh)), callers counted by a salted daily hash, never a raw IP.
+- **Film CDN**: a private, encrypted bucket that only CloudFront can read, HTTPS only, CORS limited to the app ([`infra/film-cdn.yaml`](infra/film-cdn.yaml)).
 
 ## Limits
 
