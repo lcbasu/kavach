@@ -1,6 +1,6 @@
 # Kavach · stop the scam call while it is happening
 
-> **Kavach was built for the [AWS Amplify Your Ideas Competition](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae)** (category: #social-good). The scam call stops while it's happening. Free, and open source. Live at **[kavach.amplify.app](https://kavach.amplify.app)**.
+> **Kavach was built for the [AWS Amplify Your Ideas Competition](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae)** (category: #social-good). The scam call stops while it's happening. Free, and open source. Live at **[kavach.amplify.app](https://kavach.amplify.app)** · [demo video](https://youtu.be/2f-7ZuLr9js).
 
 **Kavach** (कवच, "armour") listens alongside an elderly parent's phone call. When a "digital arrest", fake-KYC, fake-electricity or other scam script starts, the screen turns red, Kavach tells them out loud in Hindi or English to hang up, and the family gets an alert on their phones, all while the call is still going.
 
@@ -10,7 +10,7 @@ India lost about ₹22,500 crore to cyber fraud in 2025 ([Moneylife](https://mon
 |---|---|
 | ![Kavach home page](docs/img/home.jpg) | ![The demo call turning red](docs/img/demo-caught-hi.jpg) |
 
-**Demo film (2:07):** press *Watch the 2-minute film* on [kavach.amplify.app](https://kavach.amplify.app) (adaptive HLS from CloudFront), or [download the 1080p cut](film/out/kavach-demo-1080p.mp4). The film is code too: its script, scenes, voice and score are in [`film/`](film/README.md), and anyone can rebuild it.
+**Demo film (2:07):** [watch on YouTube](https://youtu.be/2f-7ZuLr9js), press *Watch the 2-minute film* on [kavach.amplify.app](https://kavach.amplify.app) (adaptive HLS from CloudFront), or [download the 1080p cut](film/out/kavach-demo-1080p.mp4). The film is code too: its script, scenes, voice and score are in [`film/`](film/README.md), and anyone can rebuild it.
 
 ## What it does
 

@@ -2,7 +2,7 @@
 
 The 2:07 demo film, as code. Every frame is a function of time (`window.seek(t)` in `film.js`), rendered to 4K at 60 fps by a headless browser. Nothing is screen-recorded: each scene rebuilds Kavach's real screens and strings.
 
-- Watch: [`out/kavach-demo-1080p.mp4`](out/kavach-demo-1080p.mp4). The 4K master is attached to the GitHub release `film-v1`.
+- Watch: [YouTube](https://youtu.be/2f-7ZuLr9js), or [`out/kavach-demo-1080p.mp4`](out/kavach-demo-1080p.mp4). The 4K master is attached to the GitHub release `film-v1`.
 - Captions: [`out/kavach.srt`](out/kavach.srt), with English translations of the Hindi parts.
 - Script and what each scene shows: [`script.json`](script.json).
 
