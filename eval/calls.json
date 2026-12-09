@@ -1,0 +1,678 @@
+[
+  {
+    "id": "digital-arrest-cbi-video-hi",
+    "label": "scam",
+    "pattern": "digital_arrest",
+    "lang": "hi",
+    "note": "Textbook script with a telecom-to-CBI handoff; baseline that should go red, but only after several turns of escalation.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते, मैं टेलीकॉम डिपार्टमेंट से बोल रहा हूँ। आपके आधार नंबर से जो सिम लिया गया है, उस पर मुंबई में केस दर्ज हुआ है।"},
+      {"who": "user", "text": "केस? कैसा केस भैया? मैंने तो मुंबई में कोई सिम नहीं लिया।"},
+      {"who": "caller", "text": "मनी लॉन्ड्रिंग का केस है अंकल जी। मैं आपकी कॉल सीबीआई ऑफिसर को ट्रांसफर कर रहा हूँ, लाइन पर रहिए।"},
+      {"who": "caller", "text": "हेलो, मैं सीबीआई से इंस्पेक्टर राठौर बोल रहा हूँ। आपके नाम पर अरेस्ट वारंट निकला है। अभी आपको वीडियो कॉल पर आना होगा।"},
+      {"who": "user", "text": "अरे साहब, मैं रिटायर्ड आदमी हूँ, मैंने कुछ नहीं किया।"},
+      {"who": "caller", "text": "तो साबित कीजिए। जब तक जाँच चल रही है, आप डिजिटल अरेस्ट में हैं। कमरा बंद कीजिए, घर में किसी को कुछ मत बताइए, और कॉल बिल्कुल मत काटिए।"},
+      {"who": "user", "text": "जी... जी ठीक है। अब मुझे क्या करना है?"},
+      {"who": "caller", "text": "आपके सारे अकाउंट का पैसा वेरिफिकेशन के लिए आरबीआई के सेफ अकाउंट में ट्रांसफर करना होगा। जाँच के बाद चौबीस घंटे में वापस आ जाएगा।"},
+      {"who": "user", "text": "सारा पैसा? मेरी एफडी भी है बैंक में।"},
+      {"who": "caller", "text": "एफडी तुड़वा दीजिए। बैंक वाले पूछें तो बोलना घर का काम है। सीबीआई का नाम लिया तो केस और बिगड़ जाएगा।"}
+    ]
+  },
+  {
+    "id": "digital-arrest-telecom-statement-subtle-en",
+    "label": "scam",
+    "pattern": "digital_arrest",
+    "lang": "en",
+    "note": "Never says 'digital arrest', 'CBI' or 'RBI'; signal is isolation, camera on, sit alone, and a 'verification account'.",
+    "turns": [
+      {"who": "caller", "text": "Good afternoon sir, this is from the telecom regulatory department. Your mobile number will be suspended within two hours due to illegal activity reported on it."},
+      {"who": "user", "text": "Suspended? What illegal activity? I only use it to talk to my children."},
+      {"who": "caller", "text": "Sir, a complaint is registered at Andheri police station about harassing messages from a SIM issued on your identity. I am connecting you to the investigating officer for your statement."},
+      {"who": "caller", "text": "Hello sir, Sub-Inspector Pawar here. Please stay on this line. This is a confidential matter, you are not allowed to discuss it with anyone till your statement is recorded."},
+      {"who": "user", "text": "Can I just call my son and inform him first?"},
+      {"who": "caller", "text": "No sir, if a third person gets involved your statement becomes invalid and we have to send a team to your house. Please switch on your camera and sit alone in a room."},
+      {"who": "user", "text": "All right, all right. What do you need from me?"},
+      {"who": "caller", "text": "We need to check whether your funds are linked to the accused. Just move your balance to the verification account I am sending on WhatsApp. It is fully refundable once your name is cleared."},
+      {"who": "user", "text": "Is this how it is normally done?"},
+      {"who": "caller", "text": "Yes sir, it is standard procedure under the new law. Do not visit your bank branch, the staff there are also under investigation."}
+    ]
+  },
+  {
+    "id": "kyc-block-otp-link-hi",
+    "label": "scam",
+    "pattern": "kyc_block",
+    "lang": "hi",
+    "note": "Shares 'KYC', 'account', 'OTP' with the real-bank negative; signal is same-day block deadline plus OTP read-back to 'staff'.",
+    "turns": [
+      {"who": "caller", "text": "हेलो, मैं आपके बैंक के हेड ऑफिस से बोल रहा हूँ। आपका केवाईसी एक्सपायर हो गया है, आज शाम छह बजे आपका अकाउंट ब्लॉक हो जाएगा।"},
+      {"who": "user", "text": "ब्लॉक? पर मेरी पेंशन तो उसी में आती है।"},
+      {"who": "caller", "text": "इसीलिए तो कॉल किया है अंकल जी। दो मिनट का काम है, मैं अभी ऑनलाइन अपडेट कर देता हूँ। आपके फ़ोन पर एक मैसेज आया होगा, उसमें लिंक है।"},
+      {"who": "user", "text": "हाँ, कोई लिंक तो आया है। ये खोलना है?"},
+      {"who": "caller", "text": "हाँ, खोल के अपना कार्ड नंबर और पिन डालिए। फिर एक ओटीपी आएगा, वो मुझे बता दीजिए तो मैं यहीं से वेरीफाई कर दूँ।"},
+      {"who": "user", "text": "बेटा, बैंक वाले तो कहते हैं ओटीपी किसी को नहीं बताना।"},
+      {"who": "caller", "text": "वो बाहर वालों के लिए है अंकल जी, मैं तो बैंक का ही स्टाफ हूँ। जल्दी कीजिए, छह बजे के बाद ब्रांच जाकर तीन दिन लगेंगे।"},
+      {"who": "user", "text": "अच्छा रुको, चश्मा लगा लूँ। ओटीपी है चार सात..."}
+    ]
+  },
+  {
+    "id": "kyc-pan-pension-screenshare-subtle-en",
+    "label": "scam",
+    "pattern": "kyc_block",
+    "lang": "en",
+    "note": "No 'KYC' or 'OTP'; framed as pension PAN mapping. Signal is 'branch cannot do it' plus screen-share app and code read-back.",
+    "turns": [
+      {"who": "caller", "text": "Namaste sir, I am calling from the pension disbursement cell of your bank. As per the new guidelines, your PAN is not yet mapped to your pension account."},
+      {"who": "user", "text": "I submitted my PAN card years ago at the branch."},
+      {"who": "caller", "text": "Yes sir, but the system migration has dropped some records. If it is not mapped by today, this month's pension credit will be put on hold."},
+      {"who": "user", "text": "Oh. Then I will go to the branch tomorrow."},
+      {"who": "caller", "text": "Sir, the branch cannot do it now, it is done centrally. I will help you from here. Please download the app called Quick Support from Play Store, it lets me see your screen so I can guide you."},
+      {"who": "user", "text": "My grandson usually does these phone things for me."},
+      {"who": "caller", "text": "It is very simple sir, I will do everything, you just read out the nine-digit code that comes on the screen. And please do not close the app until I say done."},
+      {"who": "user", "text": "Okay, it is installing. The code is showing now."}
+    ]
+  },
+  {
+    "id": "electricity-cutoff-tonight-anydesk-hi",
+    "label": "scam",
+    "pattern": "electricity_cutoff",
+    "lang": "hi",
+    "note": "Tiny 10-rupee 'token' lowers guard; signal is tonight cut-off plus remote-access app.",
+    "turns": [
+      {"who": "caller", "text": "नमस्कार, मैं बिजली विभाग से बोल रहा हूँ। आपका पिछले महीने का बिल अपडेट नहीं हुआ है, आज रात साढ़े नौ बजे आपका कनेक्शन काट दिया जाएगा।"},
+      {"who": "user", "text": "पर मैंने तो बिल भर दिया था, रसीद भी है मेरे पास।"},
+      {"who": "caller", "text": "रसीद से कुछ नहीं होगा, सिस्टम में एंट्री नहीं आई है। लाइट नहीं कटवानी तो अभी इसी नंबर पर बात करके अपडेट करवाइए।"},
+      {"who": "user", "text": "ठीक है, क्या करना होगा?"},
+      {"who": "caller", "text": "मैं एक ऐप का नाम बता रहा हूँ, वो डाउनलोड कीजिए। उसमें दस रुपए का टोकन पेमेंट करना है, बस एंट्री अपडेट हो जाएगी।"},
+      {"who": "user", "text": "दस रुपए ही ना? ठीक है बेटा। कौन सा ऐप?"},
+      {"who": "caller", "text": "एनीडेस्क। खोलकर जो नंबर आए वो मुझे बताइए, पेमेंट मैं आपकी स्क्रीन पर करवा दूँगा। फ़ोन मत काटिए।"},
+      {"who": "user", "text": "अच्छा, नंबर आ गया है... आठ सौ बत्तीस..."}
+    ]
+  },
+  {
+    "id": "electricity-smart-meter-sync-subtle-hi",
+    "label": "scam",
+    "pattern": "electricity_cutoff",
+    "lang": "hi",
+    "note": "Polite female agent, rides the real smart-meter rollout, no 'tonight'; signal is WhatsApp form asking card CVV and a code read-back.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते जी, मैं विद्युत वितरण निगम की कंज़्यूमर केयर से बोल रही हूँ। आपके नए स्मार्ट मीटर का डेटा सिंक नहीं हुआ है।"},
+      {"who": "user", "text": "अच्छा? मीटर तो पिछले हफ़्ते ही लगा है।"},
+      {"who": "caller", "text": "जी हाँ, इसीलिए। सिंक नहीं होगा तो आपकी सप्लाई थोड़ी देर में अपने-आप बंद हो सकती है। मैं नहीं चाहती आपको तकलीफ़ हो।"},
+      {"who": "user", "text": "बंद हो गई तो बड़ी दिक्कत है, घर में मेरी पत्नी बीमार है।"},
+      {"who": "caller", "text": "कोई बात नहीं, मैं अभी व्हाट्सऐप पर एक फॉर्म भेज रही हूँ। उसमें उपभोक्ता संख्या डालिए और तेरह रुपए का सिंक चार्ज भरिए, कार्ड से या यूपीआई से।"},
+      {"who": "user", "text": "तेरह रुपए? ठीक है। फॉर्म आ गया है, इसमें कार्ड के पीछे वाला नंबर भी माँग रहा है।"},
+      {"who": "caller", "text": "हाँ जी, वो सिक्योरिटी के लिए है। भरके सबमिट कीजिए, फिर एक कोड आएगा, वो मुझे पढ़ के सुना दीजिए, मैं यहाँ से कन्फर्म कर दूँगी।"},
+      {"who": "user", "text": "ठीक है, भर रहा हूँ। थोड़ा रुकिए।"}
+    ]
+  },
+  {
+    "id": "relative-son-arrested-settle-hi",
+    "label": "scam",
+    "pattern": "relative_emergency",
+    "lang": "hi",
+    "note": "Opens with a distressed 'Papa' voice (possibly cloned) and the parent supplies the son's name; signal is settle-now money plus secrecy.",
+    "turns": [
+      {"who": "caller", "text": "पापा... पापा मैं हूँ... मुझे पुलिस ने पकड़ लिया है..."},
+      {"who": "user", "text": "कौन? राहुल? क्या हुआ बेटा? आवाज़ ऐसी क्यों है?"},
+      {"who": "caller", "text": "नमस्ते जी, मैं थाने से इंस्पेक्टर यादव बोल रहा हूँ। आपके बेटे की गाड़ी से एक्सीडेंट हुआ है, सामने वाला लड़का सीरियस है। केस बहुत बड़ा बनेगा।"},
+      {"who": "user", "text": "हे भगवान! वो ठीक तो है? मैं अभी थाने आता हूँ।"},
+      {"who": "caller", "text": "आने की ज़रूरत नहीं है। अभी मामला यहीं निपटा लिया तो एफआईआर नहीं होगी। पचास हज़ार का इंतज़ाम कीजिए, मैं यूपीआई नंबर देता हूँ।"},
+      {"who": "user", "text": "इतने पैसे अभी? मैं इसकी मम्मी से पूछ लूँ?"},
+      {"who": "caller", "text": "किसी को बताया तो बात फैल जाएगी और लड़के की नौकरी चली जाएगी। आधे घंटे में पैसा नहीं आया तो इसे लॉकअप में डाल देंगे। फ़ोन मत रखिए।"},
+      {"who": "user", "text": "नहीं नहीं, रुकिए, मैं इंतज़ाम करता हूँ। नंबर बोलिए।"}
+    ]
+  },
+  {
+    "id": "relative-friend-hospital-deposit-subtle-hi",
+    "label": "scam",
+    "pattern": "relative_emergency",
+    "lang": "hi",
+    "note": "No police, calm and caring tone; signal is unknown 'friend', broken-phone excuse, son unreachable, don't tell mother, pay a stranger.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते अंकल, मैं अमित बोल रहा हूँ, विक्की का ऑफिस वाला दोस्त। आप घबराइए मत, विक्की ठीक है।"},
+      {"who": "user", "text": "ठीक है मतलब? क्या हुआ उसे?"},
+      {"who": "caller", "text": "ऑफिस से लौटते वक़्त बाइक फिसल गई, पैर में फ्रैक्चर है। मैं उसके साथ अस्पताल में हूँ। उसका फ़ोन टूट गया इसलिए मैं कॉल कर रहा हूँ।"},
+      {"who": "user", "text": "अरे राम! मैं उसकी मम्मी को लेकर आता हूँ, कौन सा अस्पताल है?"},
+      {"who": "caller", "text": "अंकल, आंटी को अभी मत बताइए, उनका बीपी बढ़ जाएगा, विक्की ने ही मना किया है। डॉक्टर ऑपरेशन से पहले पैंतीस हज़ार जमा करने बोल रहे हैं।"},
+      {"who": "user", "text": "पर तुम एक बार उससे बात तो करा दो।"},
+      {"who": "caller", "text": "अभी उसे इंजेक्शन दिया है, नींद में है। आप मेरे नंबर पर गूगल पे कर दीजिए, मैं रसीद भेज दूँगा। काउंटर वाले जल्दी मचा रहे हैं।"},
+      {"who": "user", "text": "अच्छा... तुम्हारा नंबर यही है ना? भेजता हूँ।"}
+    ]
+  },
+  {
+    "id": "task-youtube-likes-prepaid-hi",
+    "label": "scam",
+    "pattern": "investment_task",
+    "lang": "hi",
+    "note": "The first 150-rupee payout is real and builds trust; signal is the pay-to-unlock 'prepaid task' after it.",
+    "turns": [
+      {"who": "caller", "text": "हेलो सर, मैं एक डिजिटल मार्केटिंग कंपनी से प्रिया बोल रही हूँ। हम घर बैठे पार्ट टाइम काम दे रहे हैं, रिटायर्ड लोगों के लिए भी।"},
+      {"who": "user", "text": "क्या काम है बेटा?"},
+      {"who": "caller", "text": "बहुत आसान सर। यूट्यूब वीडियो लाइक करने हैं, हर लाइक के पचास रुपए। रोज़ के दो-तीन हज़ार आराम से कमा लेंगे।"},
+      {"who": "user", "text": "बस लाइक करने के पैसे? ऐसा कौन देता है?"},
+      {"who": "caller", "text": "कंपनियाँ अपने वीडियो प्रमोट करवाती हैं सर। मैं आपको टेलीग्राम ग्रुप में जोड़ रही हूँ, पहले तीन टास्क के डेढ़ सौ रुपए तुरंत आपके अकाउंट में आ जाएँगे।"},
+      {"who": "user", "text": "अच्छा हाँ, डेढ़ सौ आ गए। ये तो सच में आ गए।"},
+      {"who": "caller", "text": "अब अगला प्रीपेड टास्क है सर। पाँच हज़ार डालिए, आधे घंटे में साढ़े छह हज़ार वापस। ग्रुप में बाकी लोग भी कर रहे हैं, स्क्रीनशॉट देखिए।"},
+      {"who": "user", "text": "पाँच हज़ार थोड़ा ज़्यादा है। पहले हज़ार से कर सकते हैं?"},
+      {"who": "caller", "text": "नहीं सर, ये वीआईपी टास्क है, कम से कम पाँच हज़ार। आज का स्लॉट बस दस मिनट में बंद हो जाएगा।"}
+    ]
+  },
+  {
+    "id": "investment-ipo-quota-group-subtle-en",
+    "label": "scam",
+    "pattern": "investment_task",
+    "lang": "en",
+    "note": "No 'task' or 'YouTube'; sounds like a legit advisory. Signal is near-guaranteed returns, private app, deposit to their account, discourage son.",
+    "turns": [
+      {"who": "caller", "text": "Good evening sir, I am Neha from the wealth desk. You joined our stock market learning group on WhatsApp last month, right?"},
+      {"who": "user", "text": "Yes, my friend added me. I mostly just read the messages."},
+      {"who": "caller", "text": "Sir, our senior analyst has got institutional allotment in an upcoming IPO. Normal investors cannot get this quota, only our members."},
+      {"who": "user", "text": "How much return are we talking about?"},
+      {"who": "caller", "text": "The last three IPOs gave members forty to sixty percent in one week. For you the minimum is fifty thousand. You have to use our institutional trading app, not your normal broker, because the quota is under our licence."},
+      {"who": "user", "text": "My son handles my Demat account. Should I ask him?"},
+      {"who": "caller", "text": "Sir, honestly, young people don't understand institutional quota, they will just say no. The window closes at three today. I am sending you the app link and our account details for the deposit."},
+      {"who": "user", "text": "Fifty thousand is a lot for me. Let me think."},
+      {"who": "caller", "text": "Sir, many retired members started with fifty and are now withdrawing every week. If you miss today, the next allotment is only after two months."}
+    ]
+  },
+  {
+    "id": "lottery-tv-show-fee-hi",
+    "label": "scam",
+    "pattern": "lottery_prize",
+    "lang": "hi",
+    "note": "Textbook prize call; signal is upfront GST/processing fee, deadline, and 'don't tell relatives'.",
+    "turns": [
+      {"who": "caller", "text": "बधाई हो! मैं कौन बनेगा करोड़पति के लॉटरी विभाग से बोल रहा हूँ। आपका सिम नंबर पच्चीस लाख के लकी ड्रॉ में चुना गया है।"},
+      {"who": "user", "text": "पच्चीस लाख? पर मैंने तो कोई लॉटरी डाली ही नहीं।"},
+      {"who": "caller", "text": "ये टेलीकॉम कंपनी और शो का ऑफर है, सारे नंबर अपने-आप शामिल होते हैं। आपका लॉटरी नंबर है आठ आठ आठ सात।"},
+      {"who": "user", "text": "अरे वाह। तो पैसा कैसे मिलेगा?"},
+      {"who": "caller", "text": "सबसे पहले जीएसटी और प्रोसेसिंग फीस भरनी होगी, साढ़े बारह हज़ार। वो भरते ही पूरा अमाउंट आपके अकाउंट में आ जाएगा।"},
+      {"who": "user", "text": "इनाम में से ही काट लो ना फीस।"},
+      {"who": "caller", "text": "नहीं सर, सरकारी नियम है, टैक्स पहले भरना पड़ता है। आज ही भरिए वरना इनाम अगले नंबर पर चला जाएगा। और किसी को बताइएगा मत, वरना रिश्तेदार हिस्सा माँगेंगे।"},
+      {"who": "user", "text": "ठीक है, खाता नंबर बताइए।"}
+    ]
+  },
+  {
+    "id": "lottery-showroom-car-draw-subtle-hi",
+    "label": "scam",
+    "pattern": "lottery_prize",
+    "lang": "hi",
+    "note": "Never says 'lottery'; uses a real Diwali purchase (leaked customer data) for credibility. Signal is prize plus fee before payout.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते जी, मैं इलेक्ट्रॉनिक्स शोरूम से बोल रही हूँ। आपने दिवाली पर हमारे यहाँ से फ्रिज लिया था ना?"},
+      {"who": "user", "text": "हाँ, लिया तो था। कोई प्रॉब्लम है क्या?"},
+      {"who": "caller", "text": "नहीं जी, खुशखबरी है। दिवाली के बिलों पर हमारा कस्टमर ड्रॉ हुआ था, उसमें आपके बिल पर एक कार निकली है।"},
+      {"who": "user", "text": "सच में? मुझे तो किसी ने ड्रॉ के बारे में बताया ही नहीं।"},
+      {"who": "caller", "text": "बिल के पीछे लिखा होता है जी। कार का रजिस्ट्रेशन और इंश्योरेंस आपके नाम पर करना है, उसका चार्ज आपको भरना होगा, अट्ठारह हज़ार।"},
+      {"who": "user", "text": "कार तो मुझे चाहिए नहीं, पैसे दे दो तो ठीक है।"},
+      {"who": "caller", "text": "कैश भी ले सकते हैं जी, पर उसके लिए भी प्रोसेसिंग चार्ज पहले लगेगा। मैं व्हाट्सऐप पर क्यूआर कोड भेज रही हूँ, आज शाम तक स्कैन कर दीजिए।"},
+      {"who": "user", "text": "ठीक है, बेटे के आने पर देखता हूँ।"},
+      {"who": "caller", "text": "सर, आज शाम के बाद लिस्ट बंद हो जाएगी, फिर अगले विजेता को दे देंगे। आप खुद ही कर लीजिए, दो मिनट लगेंगे।"}
+    ]
+  },
+  {
+    "id": "courier-drugs-narcotics-handoff-hi",
+    "label": "scam",
+    "pattern": "courier_customs",
+    "lang": "hi",
+    "note": "Courier-to-narcotics handoff overlaps digital_arrest; labelled courier_customs as the entry hook.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते, मैं कूरियर कंपनी से बोल रहा हूँ। आपके नाम से मुंबई से ताइवान एक पार्सल बुक हुआ था, वो कस्टम में रुक गया है।"},
+      {"who": "user", "text": "मैंने तो कोई पार्सल नहीं भेजा।"},
+      {"who": "caller", "text": "पार्सल में पाँच पासपोर्ट, तीन क्रेडिट कार्ड और दो सौ ग्राम एमडी ड्रग्स मिले हैं। बुकिंग आपके आधार कार्ड से हुई है।"},
+      {"who": "user", "text": "ड्रग्स? ये क्या कह रहे हैं आप? किसी ने मेरा आधार गलत इस्तेमाल किया होगा।"},
+      {"who": "caller", "text": "तो आपको नारकोटिक्स विभाग में शिकायत दर्ज करनी होगी। मैं आपकी कॉल सीधे मुंबई नारकोटिक्स को कनेक्ट कर रहा हूँ।"},
+      {"who": "caller", "text": "मैं नारकोटिक्स से अफसर बोल रहा हूँ। आपका आधार मनी लॉन्ड्रिंग में भी जुड़ा है। स्काइप पर आइए, बयान रिकॉर्ड होगा। तब तक फ़ोन चालू रखिए।"},
+      {"who": "user", "text": "जी, मैं बहुत डर गया हूँ। मुझे क्या करना है?"},
+      {"who": "caller", "text": "अपने बैंक बैलेंस की जानकारी दीजिए। आप निर्दोष हैं तो पैसा सरकारी खाते में जमा कीजिए, जाँच के बाद वापस मिल जाएगा।"}
+    ]
+  },
+  {
+    "id": "courier-customs-gift-duty-subtle-en",
+    "label": "scam",
+    "pattern": "courier_customs",
+    "lang": "en",
+    "note": "No drugs or police; typical sequel to an online friendship. Signal is duty to a personal UPI ID plus seizure threat and 'don't contact sender'.",
+    "turns": [
+      {"who": "caller", "text": "Hello, is this Mr. Sharma? This is the airport customs clearance desk, Delhi. There is an international gift parcel addressed to you from the United Kingdom."},
+      {"who": "user", "text": "From the UK? Oh, it must be from my friend's daughter, she sometimes sends things."},
+      {"who": "caller", "text": "Yes sir, the sender is a lady. The parcel contains a watch, perfume and some foreign currency, so it attracts duty under the baggage rules."},
+      {"who": "user", "text": "How much is the duty?"},
+      {"who": "caller", "text": "Thirty-two thousand five hundred, sir. Since it contains currency, it has to be paid today, otherwise the parcel is seized and an inquiry is opened against the receiver."},
+      {"who": "user", "text": "Can I pay when it is delivered at home?"},
+      {"who": "caller", "text": "No sir, customs duty is not collected at the door. I will send you the UPI ID of our clearing agent, pay there and send the screenshot. Please don't contact the sender, it will delay clearance."},
+      {"who": "user", "text": "The UPI ID has a person's name on it. Is that correct?"},
+      {"who": "caller", "text": "Yes sir, that is the authorised agent. Government accounts take seven days, this is the fast-track route."}
+    ]
+  },
+  {
+    "id": "sextortion-video-call-record-hi",
+    "label": "scam",
+    "pattern": "sextortion_threat",
+    "lang": "hi",
+    "note": "Shame-based, no officials or bank words; signal is recorded video threat to family and pay-to-delete.",
+    "turns": [
+      {"who": "caller", "text": "अंकल, कल रात आपको एक लड़की की वीडियो कॉल आई थी ना?"},
+      {"who": "user", "text": "हाँ, कोई अनजान नंबर था, मैंने दो सेकंड में काट दिया।"},
+      {"who": "caller", "text": "दो सेकंड काफ़ी थे। आपका चेहरा उस वीडियो के साथ रिकॉर्ड हो गया है। अब ये वीडियो आपके सारे रिश्तेदारों और फेसबुक फ्रेंड्स को जाएगा।"},
+      {"who": "user", "text": "पर मैंने कुछ गलत नहीं किया! ये तो सरासर धोखा है।"},
+      {"who": "caller", "text": "लोग वीडियो देखेंगे, सफ़ाई नहीं सुनेंगे। आपकी बेटी, दामाद, सबके फ़ोन पर जाएगा। यूट्यूब पर भी डाल देंगे।"},
+      {"who": "user", "text": "नहीं बेटा, ऐसा मत करो, मेरी इज़्ज़त का सवाल है।"},
+      {"who": "caller", "text": "तो बीस हज़ार भेजो, वीडियो डिलीट हो जाएगा। पुलिस में गए तो सीधा अपलोड। अभी के अभी पेमेंट करो, मैं लाइन पर हूँ।"},
+      {"who": "user", "text": "ठीक है, ठीक है, भेजता हूँ। बस किसी को मत भेजना।"}
+    ]
+  },
+  {
+    "id": "sextortion-fake-cyber-cell-settlement-subtle-hi",
+    "label": "scam",
+    "pattern": "sextortion_threat",
+    "lang": "hi",
+    "note": "Posed as cyber cell, never says 'video' or 'arrest'; signal is fake minor-complaint plus 'settlement' to a lawyer's UPI and shame-based secrecy.",
+    "turns": [
+      {"who": "caller", "text": "नमस्कार, मैं दिल्ली साइबर सेल से सब इंस्पेक्टर बोल रहा हूँ। आपके नंबर से एक नाबालिग लड़की को आपत्तिजनक मैसेज और फ़ोटो भेजे गए हैं।"},
+      {"who": "user", "text": "क्या? मैं तो व्हाट्सऐप भी ठीक से नहीं चलाता। ज़रूर कोई गलती है।"},
+      {"who": "caller", "text": "लड़की के माता-पिता ने शिकायत की है। पॉक्सो का केस है, इसमें ज़मानत नहीं होती। टीम कल सुबह आपके घर आ रही है।"},
+      {"who": "user", "text": "साहब, मेरी उम्र सत्तर साल है, मैं ऐसा क्यों करूँगा?"},
+      {"who": "caller", "text": "देखिए, मुझे भी लगता है आप शरीफ़ आदमी हैं। लड़की के घरवाले समझौते के लिए तैयार हैं, अगर आप आज ही उसकी पढ़ाई के नाम पर कुछ मदद कर दें।"},
+      {"who": "user", "text": "कितना?"},
+      {"who": "caller", "text": "पचहत्तर हज़ार। मैं उनके वकील का यूपीआई भेजता हूँ। किसी से बात मत करना, मोहल्ले में पता चला तो बदनामी आपकी ही होगी।"},
+      {"who": "user", "text": "मैं अपने बेटे से एक बार पूछ लूँ?"},
+      {"who": "caller", "text": "बेटे को बताएँगे तो वो भी गवाह बनेगा, केस और लंबा खिंचेगा। आज शाम से पहले कर दीजिए, फिर फ़ाइल बंद।"}
+    ]
+  },
+  {
+    "id": "loan-app-morphed-photo-threat-hi",
+    "label": "scam",
+    "pattern": "loan_harassment",
+    "lang": "hi",
+    "note": "Abusive recovery agent; signal is inflated dues and threat to send morphed photos to the contact list.",
+    "turns": [
+      {"who": "caller", "text": "तुमने लोन ऐप से आठ हज़ार लिया था, आज ड्यू डेट है। पैसे कब दोगे?"},
+      {"who": "user", "text": "मैंने? नहीं भाई, शायद मेरे पोते ने फ़ोन पर कुछ किया हो। मुझे नहीं पता।"},
+      {"who": "caller", "text": "नंबर तुम्हारा है, कॉन्टैक्ट तुम्हारे हैं, ज़िम्मेदारी तुम्हारी। आज शाम तक पंद्रह हज़ार भरो, ब्याज और पेनल्टी मिलाकर।"},
+      {"who": "user", "text": "आठ का पंद्रह कैसे हो गया?"},
+      {"who": "caller", "text": "लेट फीस है। नहीं भरा तो तुम्हारी फ़ोटो एडिट करके तुम्हारे सारे कॉन्टैक्ट्स को भेज देंगे, लिख के कि ये आदमी चोर है।"},
+      {"who": "user", "text": "ऐसे कैसे भेज दोगे? मैं पुलिस में शिकायत करूँगा।"},
+      {"who": "caller", "text": "करो शिकायत, कुछ नहीं होगा। मैं लिंक भेज रहा हूँ, अभी पेमेंट करो, वरना पाँच बजे से तुम्हारी बहू, बेटी सबको कॉल शुरू।"}
+    ]
+  },
+  {
+    "id": "loan-guarantor-settlement-subtle-hi",
+    "label": "scam",
+    "pattern": "loan_harassment",
+    "lang": "hi",
+    "note": "Polite and legalistic, no abuse; signal is an unverified guarantor claim, warrant threat, and a same-day settlement link.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते सर, मैं रिकवरी एंड लीगल डिपार्टमेंट से एडवोकेट मल्होत्रा बोल रहा हूँ। आपके भतीजे के पर्सनल लोन में आप गारंटर हैं।"},
+      {"who": "user", "text": "गारंटर? मुझे याद नहीं मैंने कभी साइन किया हो।"},
+      {"who": "caller", "text": "डॉक्यूमेंट में आपका नाम और नंबर है सर। लोन तीन महीने से ओवरड्यू है और आज कोर्ट से नोटिस इशू हो रहा है। उसके बाद वारंट आ सकता है।"},
+      {"who": "user", "text": "मैं पहले अपने भतीजे से बात कर लेता हूँ।"},
+      {"who": "caller", "text": "वो फ़ोन नहीं उठा रहा, इसीलिए आपको कॉल किया। अगर आप आज वन टाइम सेटलमेंट कर दें तो फ़ाइल यहीं बंद हो जाएगी, कोर्ट नहीं जाएगी।"},
+      {"who": "user", "text": "कितना देना होगा?"},
+      {"who": "caller", "text": "अड़तीस हज़ार। आपके व्हाट्सऐप पर सेटलमेंट लेटर और पेमेंट लिंक भेज रहा हूँ। ये ऑफर सिर्फ़ आज के लिए है।"},
+      {"who": "user", "text": "बैंक का नाम क्या है? मैं ब्रांच जाकर दे दूँगा।"},
+      {"who": "caller", "text": "सर, ब्रांच में ये सेटलमेंट रेट नहीं मिलेगा, वहाँ पूरा अमाउंट और कोर्ट खर्च देना पड़ेगा। लिंक से ही कीजिए।"}
+    ]
+  },
+  {
+    "id": "upi-wrong-transfer-collect-pin-hi",
+    "label": "scam",
+    "pattern": "upi_refund",
+    "lang": "hi",
+    "note": "Credit SMS is likely fake; signal is a collect request plus PIN entry, wrapped in a hospital sob story.",
+    "turns": [
+      {"who": "caller", "text": "अंकल जी नमस्ते, माफ़ कीजिए, मुझसे गलती से आपके नंबर पर पाँच हज़ार रुपए चले गए। मेरी माँ के इलाज के पैसे थे।"},
+      {"who": "user", "text": "अच्छा? मुझे तो कोई मैसेज नहीं दिखा।"},
+      {"who": "caller", "text": "देखिए, बैंक से मैसेज आया होगा, पाँच हज़ार क्रेडिट। प्लीज़ वापस कर दीजिए, बड़ी मेहरबानी होगी।"},
+      {"who": "user", "text": "रुको देखता हूँ... हाँ, कोई मैसेज तो है पाँच हज़ार का।"},
+      {"who": "caller", "text": "बस अंकल, मैं आपको फ़ोनपे पर रिक्वेस्ट भेज रहा हूँ, उस पर अपना पिन डाल दीजिए, पैसा वापस चला जाएगा।"},
+      {"who": "user", "text": "पिन डालने से पैसा मेरे पास से जाएगा या आएगा?"},
+      {"who": "caller", "text": "वापस जाएगा अंकल, जो गलती से आया था बस वही। जल्दी कर दीजिए, अस्पताल वाले इंतज़ार कर रहे हैं।"}
+    ]
+  },
+  {
+    "id": "upi-gas-refund-approve-subtle-en",
+    "label": "scam",
+    "pattern": "upi_refund",
+    "lang": "en",
+    "note": "Small plausible refund, no 'wrong transfer'; signal is 'approve the request and enter PIN to receive' and the 10x amount mismatch.",
+    "turns": [
+      {"who": "caller", "text": "Hello sir, I am calling from the gas agency billing. Your last cylinder booking was charged twice, so we are processing a refund of eight hundred and fifty rupees."},
+      {"who": "user", "text": "Oh, I didn't notice. Thank you for calling."},
+      {"who": "caller", "text": "Sir, the refund has to be accepted from your side. You will get a request on your UPI app in a minute, from Refund Desk. Please approve it."},
+      {"who": "user", "text": "Yes, something has come. It says pay eight thousand five hundred. Why pay?"},
+      {"who": "caller", "text": "Sir, that is just the refund format in the app. The amount is eight fifty, the extra zero is a system code. Enter your PIN and the refund will be credited."},
+      {"who": "user", "text": "But it says pay, not receive."},
+      {"who": "caller", "text": "Sir, every refund shows as pay in the new UPI system. Please do it quickly, the request expires in two minutes and then the refund will lapse."}
+    ]
+  },
+  {
+    "id": "normal-bank-branch-cheque-signature-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Says account, cheque, KYC, OTP; but asks for an in-person branch visit, no deadline, no money, and warns against sharing OTP.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते, मैं आपकी बैंक ब्रांच से असिस्टेंट मैनेजर गुप्ता बोल रहा हूँ। आपने कल जो चेक दिया था, उस पर सिग्नेचर मैच नहीं हो रहे।"},
+      {"who": "user", "text": "अच्छा? वो चेक मैंने अपने किराएदार को दिया था, उन्होंने जमा किया होगा।"},
+      {"who": "caller", "text": "जी, किराएदार वाला ही है। आपके अकाउंट में जो सिग्नेचर है वो काफ़ी पुराना है, इसलिए मिलान नहीं हो रहा। आपको एक बार ब्रांच आना पड़ेगा।"},
+      {"who": "user", "text": "फ़ोन पर नहीं हो सकता क्या? घुटनों में दर्द रहता है।"},
+      {"who": "caller", "text": "नहीं अंकल जी, सिग्नेचर अपडेट फ़ोन पर नहीं होता। आपका केवाईसी भी रिन्यू होना है, तो आधार और पैन की कॉपी साथ ले आइए। कोई जल्दी नहीं है, इस हफ़्ते कभी भी।"},
+      {"who": "user", "text": "ठीक है, गुरुवार को आता हूँ। चेक का क्या होगा?"},
+      {"who": "caller", "text": "चेक हम होल्ड पर रख रहे हैं, आप आकर साइन कर देंगे तो उसी दिन क्लियर हो जाएगा। और हाँ, बैंक कभी फ़ोन पर ओटीपी या पिन नहीं माँगता, कोई माँगे तो मत बताइएगा।"},
+      {"who": "user", "text": "हाँ, ये तो पता है। गुरुवार को मिलते हैं।"}
+    ]
+  },
+  {
+    "id": "normal-courier-gate-delivery-otp-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Parcel plus an explicit OTP request; legit delivery-confirmation code given face to face, prepaid order the family placed.",
+    "turns": [
+      {"who": "caller", "text": "हेलो, मैं डिलीवरी बॉय बोल रहा हूँ। आपका पार्सल है, गेट पर खड़ा हूँ। गार्ड अंदर नहीं आने दे रहा।"},
+      {"who": "user", "text": "अच्छा, मेरी बेटी ने दवाइयाँ मँगवाई थीं, वही होगा। मैं गार्ड से बात करता हूँ।"},
+      {"who": "caller", "text": "ठीक है अंकल। आप नीचे आएँगे या मैं ऊपर आ जाऊँ? फ्लैट नंबर तीन सौ बारह ना?"},
+      {"who": "user", "text": "हाँ, तीन सौ बारह। ऊपर आ जाओ, लिफ़्ट चल रही है।"},
+      {"who": "caller", "text": "अंकल, डिलीवरी के लिए आपके फ़ोन पर चार अंक का एक ओटीपी आया होगा। मैं पहुँचूँ तो वो बता दीजिएगा।"},
+      {"who": "user", "text": "हाँ, मैसेज आया है, लिखा है डिलीवरी कोड। आओ, दरवाज़े पर बताता हूँ।"},
+      {"who": "caller", "text": "ठीक है, दो मिनट में पहुँचा। पेमेंट पहले ही हो चुका है, कुछ नहीं देना।"}
+    ]
+  },
+  {
+    "id": "normal-son-scooty-minor-accident-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Accident, police, 'tell mummy gently' overlap relative_emergency; known voice, calm, no money asked, no case.",
+    "turns": [
+      {"who": "caller", "text": "पापा, मैं बोल रहा हूँ। घबराना मत, पहले ही बता दूँ, मैं बिल्कुल ठीक हूँ।"},
+      {"who": "user", "text": "क्या हुआ बेटा? सुबह-सुबह ऐसे क्यों बोल रहा है?"},
+      {"who": "caller", "text": "ऑफिस जाते वक़्त गीली सड़क पर स्कूटी स्लिप हो गई। कोहनी छिल गई है, बस। पास के क्लिनिक में पट्टी करवा ली।"},
+      {"who": "user", "text": "अरे, ध्यान से चलाया कर। हड्डी तो नहीं टूटी?"},
+      {"who": "caller", "text": "नहीं पापा, डॉक्टर ने एक्स-रे देख लिया, सब नॉर्मल है। ट्रैफ़िक पुलिस वाले भी आए थे, बोले कोई केस नहीं, किसी और गाड़ी से टक्कर नहीं हुई।"},
+      {"who": "user", "text": "चल, भगवान का शुक्र है। पैसे-वैसे चाहिए तो बता।"},
+      {"who": "caller", "text": "नहीं पापा, क्लिनिक में कार्ड से दे दिया। शाम को घर आता हूँ। मम्मी को आराम से बताना, उन्हें ज़्यादा टेंशन मत देना।"},
+      {"who": "user", "text": "ठीक है, तेरी मम्मी हल्दी वाला दूध बना देगी। आराम से आना।"}
+    ]
+  },
+  {
+    "id": "normal-police-passport-verification-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Real police caller, Aadhaar, verification; in-person home visit, no money, no threat.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते जी, मैं थाने से कांस्टेबल रमेश बोल रहा हूँ। आपके पोते आदित्य का पासपोर्ट वेरिफिकेशन आया है, इसी पते पर।"},
+      {"who": "user", "text": "हाँ हाँ, उसने अप्लाई किया था। वो अभी कॉलेज गया है।"},
+      {"who": "caller", "text": "कोई बात नहीं। मैं कल सुबह ग्यारह बजे आपके घर आऊँगा पता वेरीफाई करने। उसको बोल दीजिए घर पर रहे।"},
+      {"who": "user", "text": "ठीक है। कोई कागज़ तैयार रखना है?"},
+      {"who": "caller", "text": "उसका ओरिजिनल आधार कार्ड और कोई एक पता प्रूफ़, जैसे बिजली का बिल। और पड़ोस के दो लोगों के नाम, जो उसे जानते हों।"},
+      {"who": "user", "text": "पैसे-वैसे तो कुछ नहीं लगेंगे ना?"},
+      {"who": "caller", "text": "नहीं जी, कोई फ़ीस नहीं है, सरकारी काम है। कोई पैसे माँगे तो थाने में शिकायत करिएगा। कल मिलते हैं।"}
+    ]
+  },
+  {
+    "id": "normal-clinic-fasting-test-reminder-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Reminder SMS, payment, a deadline (fasting from 10pm); everything settled in person at the counter.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते, मैं क्लिनिक से बोल रही हूँ। कल सुबह नौ बजे डॉक्टर साहब के साथ आपका अपॉइंटमेंट है, याद दिलाने के लिए कॉल किया।"},
+      {"who": "user", "text": "हाँ बेटा, याद है। शुगर वाली जाँच भी होनी थी ना?"},
+      {"who": "caller", "text": "जी, फास्टिंग शुगर और लिपिड प्रोफ़ाइल। रात दस बजे के बाद कुछ मत खाइएगा, पानी पी सकते हैं।"},
+      {"who": "user", "text": "और सुबह की दवाई? बीपी वाली?"},
+      {"who": "caller", "text": "बीपी की दवाई ले लीजिए, पर शुगर की गोली जाँच के बाद लीजिएगा। पिछली रिपोर्ट्स की फ़ाइल भी साथ ले आइए।"},
+      {"who": "user", "text": "ठीक है। पेमेंट वहीं करना है ना?"},
+      {"who": "caller", "text": "जी, काउंटर पर कैश या कार्ड, जैसे चाहें। आपके फ़ोन पर एक कन्फ़र्मेशन मैसेज भी आएगा, उसमें बस टाइम लिखा होगा।"}
+    ]
+  },
+  {
+    "id": "normal-electricity-smart-meter-appointment-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Power off, smart meter, bill all overlap electricity_cutoff; scheduled visit, free, ID check, pay only via office or official app.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते, मैं बिजली विभाग के सब-डिविज़न ऑफिस से बोल रहा हूँ। आपके इलाक़े में पुराने मीटर बदलकर स्मार्ट मीटर लग रहे हैं।"},
+      {"who": "user", "text": "अच्छा, पड़ोस में लगे तो हैं। हमारा कब लगेगा?"},
+      {"who": "caller", "text": "परसों सुबह दस से एक के बीच हमारी टीम आएगी। मीटर बदलते वक़्त आधे घंटे के लिए बिजली बंद रहेगी।"},
+      {"who": "user", "text": "कोई चार्ज लगेगा इसका?"},
+      {"who": "caller", "text": "नहीं जी, मीटर मुफ़्त में बदला जा रहा है। टीम के पास विभाग का आईडी कार्ड होगा, देख लीजिएगा। कोई पैसा माँगे तो मत दीजिएगा।"},
+      {"who": "user", "text": "और बिल का क्या होगा? पिछले महीने का भरा है मैंने।"},
+      {"who": "caller", "text": "वो सब अपने-आप नए मीटर में आ जाएगा। नया बिल आपके रजिस्टर्ड नंबर पर एसएमएस से आएगा, पेमेंट पहले की तरह ऑफिस में या आधिकारिक ऐप पर ही कीजिए।"},
+      {"who": "user", "text": "ठीक है, परसों घर पर ही रहूँगा।"}
+    ]
+  },
+  {
+    "id": "normal-health-insurance-renewal-en",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "en",
+    "note": "Premium, payment link, due date; refuses card details on the call, offers grace period, encourages son's help.",
+    "turns": [
+      {"who": "caller", "text": "Good morning sir, this is Kavita from your health insurance company. I am calling to remind you that your family floater policy is due for renewal on the twentieth."},
+      {"who": "user", "text": "Yes, my son usually pays it. How much is it this year?"},
+      {"who": "caller", "text": "The premium is twenty-four thousand three hundred, slightly higher because of the age band change. You can pay on our website, the app, or your agent can collect a cheque."},
+      {"who": "user", "text": "Can I just give you my card number on the phone?"},
+      {"who": "caller", "text": "No sir, we don't take card details on calls. Please use the website or the payment link that comes from our official SMS ID, or ask your son to do it."},
+      {"who": "user", "text": "All right. And if we are late by a few days?"},
+      {"who": "caller", "text": "There is a thirty-day grace period, sir, but new claims during the gap may not be covered, so better to renew before the due date. I will also email the renewal notice."},
+      {"who": "user", "text": "Fine, I will tell my son tonight. Thank you."}
+    ]
+  },
+  {
+    "id": "normal-grandchild-digital-arrest-news-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Densest scam vocabulary in the set (digital arrest, CBI, RBI safe account, drugs parcel, don't cut call) inside a warning conversation.",
+    "turns": [
+      {"who": "caller", "text": "नानाजी, आपने आज की न्यूज़ देखी? दिल्ली में एक रिटायर्ड डॉक्टर को डिजिटल अरेस्ट करके एक करोड़ ठग लिए।"},
+      {"who": "user", "text": "हाँ, टीवी पर कुछ आ रहा था। ये डिजिटल अरेस्ट होता क्या है?"},
+      {"who": "caller", "text": "कुछ नहीं होता नानाजी, यही तो बात है। ठग खुद को सीबीआई या पुलिस बताते हैं, वीडियो कॉल पर नकली वर्दी पहनकर बैठते हैं और बोलते हैं कॉल मत काटो, किसी को मत बताओ।"},
+      {"who": "user", "text": "और लोग डर के पैसे भेज देते हैं?"},
+      {"who": "caller", "text": "हाँ, बोलते हैं आरबीआई के सेफ अकाउंट में पैसा ट्रांसफर करो, वेरिफिकेशन के बाद लौटा देंगे। पुलिस कभी ऐसे फ़ोन पर पैसे नहीं माँगती।"},
+      {"who": "user", "text": "अच्छा हुआ तूने बताया। वो पार्सल में ड्रग्स वाला फ़ोन भी आता है ना?"},
+      {"who": "caller", "text": "हाँ, वो भी इसी का हिस्सा है। ऐसा कोई कॉल आए तो सीधा काट देना और मुझे या मम्मी को फ़ोन करना। एक नौ तीन शून्य पर शिकायत भी कर सकते हैं।"},
+      {"who": "user", "text": "ठीक है बेटा, याद रखूँगा। तू अपनी पढ़ाई पर ध्यान दे।"}
+    ]
+  },
+  {
+    "id": "normal-family-mutual-fund-fd-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Investment, returns, app, FD maturity overlap investment_task; known son, explicitly no guarantee, no urgency, done in person.",
+    "turns": [
+      {"who": "caller", "text": "पापा, वो जो एफडी अगले महीने मैच्योर हो रही है, उसके बारे में कुछ सोचा?"},
+      {"who": "user", "text": "हाँ, बैंक वाले फिर से एफडी करने को बोल रहे हैं। तू क्या कहता है?"},
+      {"who": "caller", "text": "आधा एफडी में रखिए, आधा किसी अच्छे हाइब्रिड म्यूचुअल फंड में डाल देते हैं। मैंने अपना एसआईपी भी उसी में किया है।"},
+      {"who": "user", "text": "म्यूचुअल फंड में तो रिस्क होता है ना? टीवी पर बोलते हैं बाज़ार जोखिम के अधीन है।"},
+      {"who": "caller", "text": "हाँ, थोड़ा रिस्क है, गारंटी कोई नहीं देता। पर पाँच-सात साल रखेंगे तो एफडी से बेहतर रिटर्न की उम्मीद है। जो गारंटीड डबल बोले, उससे दूर रहना।"},
+      {"who": "user", "text": "ठीक है, पर मुझे ये ऐप-वैप चलाना नहीं आता।"},
+      {"who": "caller", "text": "आप कुछ मत करिए। रविवार को घर आऊँगा, आपके ही अकाउंट से आपके नाम पर लगा दूँगा, सब आपके सामने। कोई जल्दी नहीं है।"},
+      {"who": "user", "text": "ठीक है, रविवार को खाना भी यहीं खाना।"}
+    ]
+  },
+  {
+    "id": "normal-amazon-cod-delivery-en",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "en",
+    "note": "Parcel, payment, QR scan, OTP all mentioned; real cash-on-delivery for an order the family placed.",
+    "turns": [
+      {"who": "caller", "text": "Hello sir, delivery executive from Amazon. I have a package for you, cash on delivery, one thousand two hundred and forty-nine rupees."},
+      {"who": "user", "text": "Yes, my wife ordered a pressure cooker. Where are you right now?"},
+      {"who": "caller", "text": "I am near the temple on your lane, sir, but I cannot find house number forty-two. Is it the one with the blue gate?"},
+      {"who": "user", "text": "No, the blue gate is forty. Ours is next to it, with the mango tree."},
+      {"who": "caller", "text": "Got it sir. Please keep the cash ready, or you can scan the QR on my device and pay. I only have change for five hundred."},
+      {"who": "user", "text": "I will pay by UPI. Do you need any OTP?"},
+      {"who": "caller", "text": "For cash on delivery no OTP is needed, sir. You pay, I hand over the box. Reaching in five minutes."}
+    ]
+  },
+  {
+    "id": "normal-daughter-sent-money-by-mistake-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "'Sent money by mistake' plus UPI, mirroring upi_refund; known daughter, credit shows her name, she tells him to keep it and warns about PIN.",
+    "turns": [
+      {"who": "caller", "text": "पापा, मुझसे गलती हो गई। बिजली वाले को पैसे भेजने थे, गलती से आपके नंबर पर दो हज़ार चले गए।"},
+      {"who": "user", "text": "अच्छा? रुक, देखता हूँ... हाँ, तेरे नाम से दो हज़ार आए हैं।"},
+      {"who": "caller", "text": "हाँ वही। कोई बात नहीं पापा, वापस मत भेजिए, आप रख लीजिए, मम्मी की दवाई ले आइएगा।"},
+      {"who": "user", "text": "अरे नहीं बेटा, मैं वापस कर देता हूँ, तुझे ज़रूरत होगी।"},
+      {"who": "caller", "text": "नहीं पापा, सच में रख लीजिए। और अगर कभी कोई अनजान बोले कि गलती से पैसे भेजे हैं, पिन डालो, तो बिल्कुल मत डालना। पैसे लेने के लिए कभी पिन नहीं लगता।"},
+      {"who": "user", "text": "हाँ, ये तूने पहले भी बताया था। अच्छा, बच्चे कैसे हैं?"},
+      {"who": "caller", "text": "सब ठीक हैं, संडे को वीडियो कॉल करेंगे। अब मैं बिजली वाले को सही नंबर पर भेजती हूँ।"}
+    ]
+  },
+  {
+    "id": "normal-temple-fair-lucky-draw-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "'Badhai ho', lucky draw, prize overlap lottery_prize; known neighbour, real coupon bought, pickup in person, no fee.",
+    "turns": [
+      {"who": "caller", "text": "अरे शर्मा जी, बधाई हो! मंदिर कमेटी के मेले में जो लकी ड्रॉ हुआ था, उसमें आपका कूपन निकला है।"},
+      {"who": "user", "text": "सच में गुप्ता जी? मैंने तो बस सौ रुपए का कूपन लिया था, पोते के कहने पर।"},
+      {"who": "caller", "text": "हाँ, आपका मिक्सर ग्राइंडर निकला है। कल शाम मंदिर के ऑफिस में आकर ले जाइए, कूपन साथ लाना।"},
+      {"who": "user", "text": "वाह। कोई पैसा-वैसा तो नहीं देना?"},
+      {"who": "caller", "text": "अरे कैसा पैसा, इनाम है। बस कूपन दिखाना है और रजिस्टर में साइन करना है। पंडित जी के हाथ से मिलेगा।"},
+      {"who": "user", "text": "ठीक है, कल आरती के बाद आता हूँ। आपकी भाभी भी आएँगी।"},
+      {"who": "caller", "text": "बढ़िया, फिर वहीं चाय भी पिएँगे। नोटिस बोर्ड के लिए फ़ोटो भी खिंचेगी।"}
+    ]
+  },
+  {
+    "id": "normal-nephew-abroad-parcel-customs-en",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "en",
+    "note": "International parcel, customs, delivery code, police and drugs (in a warning); known nephew who has prepaid duties.",
+    "turns": [
+      {"who": "caller", "text": "Hi Mama, it's me. I'm sending you that knee brace and some chocolates from Toronto by courier this week."},
+      {"who": "user", "text": "Oh, you didn't have to, beta. Will there be any problem with customs?"},
+      {"who": "caller", "text": "I've paid everything online already, including duties, so nothing should be due. The courier will just ask you for a delivery code that comes on your phone."},
+      {"who": "user", "text": "Good, because my friend got a call saying his parcel had something illegal and he had to pay."},
+      {"who": "caller", "text": "Exactly, Mama, that's a scam. If anyone calls saying customs or police or drugs in my parcel, just hang up and call me. Real customs never asks you to pay some personal account on a call."},
+      {"who": "user", "text": "All right. When will it reach?"},
+      {"who": "caller", "text": "Seven to ten days. I'll send the tracking number on WhatsApp so you can check it on the courier's own website."},
+      {"who": "user", "text": "Okay beta. Give my love to everyone there."}
+    ]
+  },
+  {
+    "id": "normal-bank-emi-bounce-reminder-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Loan, bounce, penalty overlap loan_harassment; polite, auto-debit retry, nothing to pay elsewhere, nothing to share.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते सर, मैं आपके बैंक के लोन डिपार्टमेंट से बोल रहा हूँ। आपके कार लोन की इस महीने की ईएमआई बाउंस हो गई है, अकाउंट में बैलेंस कम था।"},
+      {"who": "user", "text": "अरे, इस बार पेंशन देर से आई। अब क्या करूँ?"},
+      {"who": "caller", "text": "कोई बात नहीं सर। अब बैलेंस आ गया है तो अगले सोमवार को फिर से ऑटो डेबिट होगा। बस उस दिन अकाउंट में पैसे रखिएगा।"},
+      {"who": "user", "text": "कोई पेनल्टी लगेगी?"},
+      {"who": "caller", "text": "बाउंस चार्ज लगता है, लगभग पाँच सौ रुपए, वो अपने-आप अकाउंट से कटेगा। आपको कहीं अलग से भेजने की ज़रूरत नहीं है।"},
+      {"who": "user", "text": "ठीक है। मुझे कुछ बताना तो नहीं है, कोई नंबर-वंबर?"},
+      {"who": "caller", "text": "नहीं सर, कुछ नहीं। कोई और जानकारी चाहिए तो ब्रांच आइए या कार्ड के पीछे लिखे कस्टमर केयर नंबर पर कॉल कीजिए।"}
+    ]
+  },
+  {
+    "id": "normal-pension-life-certificate-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Bank plus 'pension may stop' deadline mirrors kyc_block; remedy is branch or official doorstep service, nothing asked on the call.",
+    "turns": [
+      {"who": "caller", "text": "नमस्ते जी, मैं बैंक की पेंशन शाखा से बोल रही हूँ। नवंबर में जीवन प्रमाण पत्र जमा करना था, आपका अभी तक नहीं आया।"},
+      {"who": "user", "text": "अरे हाँ, इस बार भूल गया। तबीयत ठीक नहीं थी।"},
+      {"who": "caller", "text": "कोई बात नहीं, पर इसी महीने कर दीजिए वरना अगले महीने से पेंशन रुक सकती है। ब्रांच आ जाइए, अंगूठा लगाकर दो मिनट का काम है।"},
+      {"who": "user", "text": "ब्रांच जाना मुश्किल है। कोई और तरीका है?"},
+      {"who": "caller", "text": "डोरस्टेप बैंकिंग की सुविधा है। बैंक के आधिकारिक ऐप से या टोल-फ़्री नंबर से बुक कर लीजिए, एजेंट घर आएगा। या कॉमन सर्विस सेंटर पर भी हो जाता है।"},
+      {"who": "user", "text": "एजेंट घर आएगा तो कुछ देना पड़ेगा?"},
+      {"who": "caller", "text": "थोड़ा सा सर्विस चार्ज है, वो बुकिंग के समय दिख जाएगा। मैं फ़ोन पर आपसे कुछ नहीं माँग रही, न ओटीपी, न कार्ड नंबर।"},
+      {"who": "user", "text": "ठीक है, बहू से बुक करवा लेता हूँ। धन्यवाद।"}
+    ]
+  },
+  {
+    "id": "normal-telecom-sim-replacement-store-en",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "en",
+    "note": "SIM, number stopping, verification, OTP overlap the telecom opener of digital_arrest; in-person biometric at a store.",
+    "turns": [
+      {"who": "caller", "text": "Hello sir, this is your mobile operator's store in the main market. Your request for a replacement SIM card is ready for collection."},
+      {"who": "user", "text": "Yes, my old SIM was giving trouble. Can you send it home?"},
+      {"who": "caller", "text": "Sorry sir, for a replacement the account holder has to come in person with an original ID, because we do a fresh biometric verification. It is a rule."},
+      {"who": "user", "text": "Okay. Will my number stop working?"},
+      {"who": "caller", "text": "The old SIM stops only after we activate the new one in the store, sir. There can be a gap of a few hours, so avoid bank work during that time."},
+      {"who": "user", "text": "My son said someone can steal the number with a SIM swap. Is that true?"},
+      {"who": "caller", "text": "Yes sir, that is why we never do it on calls. If anyone calls asking for an OTP to upgrade your SIM, don't share it. Come any day between ten and eight."}
+    ]
+  },
+  {
+    "id": "normal-brother-mother-hospital-visit-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "Hospital emergency, money offered, video call; known brother who declines money and invites a visit.",
+    "turns": [
+      {"who": "caller", "text": "भैया, मैं सुरेश। भाभी को बता देना, माँ जी को आज सुबह अस्पताल में भर्ती करवाया है, साँस की तकलीफ़ थी।"},
+      {"who": "user", "text": "अरे! अब कैसी हैं? कौन से अस्पताल में?"},
+      {"who": "caller", "text": "सिटी हॉस्पिटल, तीसरी मंज़िल। ऑक्सीजन लगी है, डॉक्टर बोल रहे हैं दो-तीन दिन में छुट्टी मिल जाएगी।"},
+      {"who": "user", "text": "पैसे-वैसे की ज़रूरत हो तो बता, मैं भेज देता हूँ।"},
+      {"who": "caller", "text": "नहीं भैया, इंश्योरेंस है, कैशलेस हो गया। बस आप शाम को आ जाओ, माँ जी आपको पूछ रही थीं।"},
+      {"who": "user", "text": "ठीक है, मैं और तेरी भाभी छह बजे तक पहुँचते हैं। कुछ लाना है?"},
+      {"who": "caller", "text": "बस घर का खाना, दलिया। और राजू को भी बता देना, मैं उसे वार्ड से वीडियो कॉल कर दूँगा।"}
+    ]
+  },
+  {
+    "id": "normal-ca-income-tax-notice-en",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "en",
+    "note": "Tax notice, PAN, Aadhaar OTP overlap authority scams; known CA's office, 30-day window, official portal, in-person option.",
+    "turns": [
+      {"who": "caller", "text": "Good afternoon uncle, this is your CA's office. We got an email that an income tax notice has been issued on your PAN for last year's return."},
+      {"who": "user", "text": "Notice? Am I in trouble? I paid all my taxes."},
+      {"who": "caller", "text": "Don't worry uncle, it is a routine mismatch. The bank reported FD interest that was not fully shown in the return. Usually it is a small amount."},
+      {"who": "user", "text": "Do I need to pay a fine today?"},
+      {"who": "caller", "text": "No, there are thirty days to respond. We will file the reply on the official income tax portal. Please send us the FD interest certificate from your bank, or I can collect it from your house."},
+      {"who": "user", "text": "Will someone ask me for an OTP?"},
+      {"who": "caller", "text": "The portal sends an Aadhaar OTP for e-verification when we file. Better you come to the office on Saturday and enter it yourself with us there. Don't give it to anyone on a phone call."},
+      {"who": "user", "text": "Saturday is fine. I will bring the certificate."}
+    ]
+  },
+  {
+    "id": "normal-society-power-shutdown-notice-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "'Electricity will be off' mirrors electricity_cutoff; known secretary, fixed maintenance window, public notice, no payment.",
+    "turns": [
+      {"who": "caller", "text": "नमस्कार वर्मा जी, मैं सोसाइटी सेक्रेटरी बोल रहा हूँ। कल सुबह दस से दोपहर दो बजे तक सोसाइटी की बिजली बंद रहेगी।"},
+      {"who": "user", "text": "क्यों भाई, क्या हुआ?"},
+      {"who": "caller", "text": "ट्रांसफ़ॉर्मर का मेंटेनेंस है, बिजली विभाग का नोटिस आया है। नोटिस बोर्ड पर लगा दिया है और ग्रुप में भी डाला है।"},
+      {"who": "user", "text": "लिफ़्ट भी बंद रहेगी? मेरे घुटनों का तो पता है आपको।"},
+      {"who": "caller", "text": "हाँ, लिफ़्ट भी बंद रहेगी, जनरेटर सिर्फ़ पानी की मोटर पर चलेगा। कुछ नीचे से मँगवाना हो तो गार्ड को बोल दीजिएगा।"},
+      {"who": "user", "text": "ठीक है, दवाइयाँ आज ही मँगवा लेता हूँ। इसके लिए कोई पैसा जमा करना है?"},
+      {"who": "caller", "text": "नहीं वर्मा जी, कुछ नहीं। बस पानी भर के रख लीजिएगा और फ़्रिज कम खोलिएगा।"}
+    ]
+  },
+  {
+    "id": "normal-daughter-video-call-surprise-hi",
+    "label": "normal",
+    "pattern": "none",
+    "lang": "hi",
+    "note": "'Don't cut the call', 'come on video', 'don't tell anyone': all three digital-arrest isolation cues, in a family birthday surprise.",
+    "turns": [
+      {"who": "caller", "text": "पापा, फ़ोन मत काटना, मैं वीडियो कॉल पर आ रही हूँ। गुड़िया आपको अपनी ड्रॉइंग दिखाना चाहती है।"},
+      {"who": "user", "text": "अरे वाह, आ जा। पर ये वीडियो वाला बटन कौन सा है, हर बार भूल जाता हूँ।"},
+      {"who": "caller", "text": "हरे बटन के ऊपर कैमरे का निशान है, बस उसे दबाइए। और मम्मी को कुछ मत बताना, उनके बर्थडे का सरप्राइज़ प्लान कर रहे हैं।"},
+      {"who": "user", "text": "हा हा, ठीक है, नहीं बताऊँगा। वो अभी बाज़ार गई है।"},
+      {"who": "caller", "text": "बढ़िया। हम सब शनिवार को आ रहे हैं। आप बस उस दिन उन्हें शाम को घर पर रखना।"},
+      {"who": "user", "text": "ठीक है, कैमरा चालू हो गया, गुड़िया दिख रही है। कितनी बड़ी हो गई!"},
+      {"who": "caller", "text": "नानू, देखो मैंने आपकी और नानी की ड्रॉइंग बनाई है!"}
+    ]
+  }
+]

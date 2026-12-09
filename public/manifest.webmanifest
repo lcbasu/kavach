@@ -1,0 +1,13 @@
+{
+  "name": "Kavach",
+  "short_name": "Kavach",
+  "description": "Stops scam calls while they are happening, and tells the family.",
+  "start_url": "/#family",
+  "display": "standalone",
+  "background_color": "#0E1328",
+  "theme_color": "#0E1328",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
